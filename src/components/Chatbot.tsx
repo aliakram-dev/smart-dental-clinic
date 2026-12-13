@@ -85,7 +85,7 @@ export default function Chatbot() {
         aria-label={open ? chatbot.closeLabel : chatbot.openLabel}
         aria-expanded={open}
         aria-controls="chatbot-panel"
-        className="fixed right-6 bottom-6 z-50 hidden size-14 cursor-pointer items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-slate-900/15 transition-colors duration-200 hover:bg-primary-dark md:flex"
+        className="fixed right-6 bottom-6 z-50 hidden size-14 cursor-pointer items-center justify-center rounded-full bg-ink text-ivory shadow-lg shadow-ink/20 transition-colors duration-200 hover:bg-primary md:flex"
       >
         {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-6" aria-hidden />}
       </button>
@@ -95,11 +95,11 @@ export default function Chatbot() {
           id="chatbot-panel"
           role="dialog"
           aria-labelledby="chatbot-title"
-          className="fixed inset-x-0 top-0 bottom-[calc(var(--spacing-callbar)+env(safe-area-inset-bottom))] z-50 flex flex-col bg-white md:inset-auto md:right-6 md:bottom-24 md:h-[min(560px,calc(100dvh-8rem))] md:w-[380px] md:overflow-hidden md:rounded-2xl md:border md:border-slate-900/10 md:shadow-xl md:shadow-slate-900/10"
+          className="fixed inset-x-0 top-0 bottom-[calc(var(--spacing-callbar)+env(safe-area-inset-bottom))] z-50 flex flex-col bg-ivory md:inset-auto md:right-6 md:bottom-24 md:h-[min(560px,calc(100dvh-8rem))] md:w-[380px] md:overflow-hidden md:rounded-3xl md:border md:border-ink/10 md:shadow-2xl md:shadow-ink/15"
         >
           {/* Header */}
-          <div className="flex items-center gap-3 border-b border-slate-100 bg-primary px-4 py-3 text-white">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white p-1.5">
+          <div className="on-dark flex items-center gap-3 bg-ink px-4 py-3 text-ivory">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ivory p-1.5">
               <Image
                 src={clinic.logo.icon.src}
                 width={clinic.logo.icon.width}
@@ -110,30 +110,33 @@ export default function Chatbot() {
               />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 id="chatbot-title" className="truncate text-base font-bold">
+              <h2 id="chatbot-title" className="truncate font-serif text-lg">
                 {chatbot.title}
               </h2>
-              <p className="text-sm text-teal-50">{chatbot.status}</p>
+              <p className="flex items-center gap-1.5 text-sm text-ivory/75">
+                <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+                {chatbot.status}
+              </p>
             </div>
             <button
               type="button"
               onClick={close}
               aria-label={chatbot.closeLabel}
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-primary-dark"
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-ivory/10"
             >
               <X className="size-6" aria-hidden />
             </button>
           </div>
 
           {/* Messages (announced to screen readers as they arrive) */}
-          <ol ref={listRef} aria-live="polite" className="flex flex-1 flex-col gap-3 overflow-y-auto bg-slate-50 p-4">
+          <ol ref={listRef} aria-live="polite" className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
             {messages.map((m) => (
               <li
                 key={m.id}
                 className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-base ${
                   m.from === "user"
-                    ? "self-end rounded-br-md bg-primary text-white"
-                    : "self-start rounded-bl-md bg-white text-ink shadow-sm ring-1 ring-slate-900/5"
+                    ? "self-end rounded-br-md bg-ink text-ivory"
+                    : "self-start rounded-bl-md border border-ink/10 bg-white text-ink"
                 }`}
               >
                 {m.text}
@@ -141,7 +144,7 @@ export default function Chatbot() {
             ))}
             {typing && (
               <li
-                className="flex gap-1 self-start rounded-2xl rounded-bl-md bg-white px-4 py-3.5 shadow-sm ring-1 ring-slate-900/5"
+                className="flex gap-1 self-start rounded-2xl rounded-bl-md border border-ink/10 bg-white px-4 py-3.5"
                 aria-label={chatbot.typingLabel}
               >
                 {[0, 150, 300].map((delay) => (
@@ -156,7 +159,7 @@ export default function Chatbot() {
           </ol>
 
           {/* Input */}
-          <form onSubmit={send} className="flex items-center gap-2 border-t border-slate-100 bg-white p-3">
+          <form onSubmit={send} className="flex items-center gap-2 border-t border-ink/10 bg-white p-3">
             <label htmlFor="chatbot-input" className="sr-only">
               {chatbot.inputLabel}
             </label>
@@ -168,13 +171,13 @@ export default function Chatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder={chatbot.placeholder}
               autoComplete="off"
-              className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-200 px-4 text-base text-ink placeholder:text-muted focus:border-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-ink/15 bg-ivory px-4 text-base text-ink placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0"
             />
             <button
               type="submit"
               disabled={!input.trim()}
               aria-label={chatbot.sendLabel}
-              className="inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary text-white transition-colors duration-200 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-ivory transition-colors duration-200 hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Send className="size-5" aria-hidden />
             </button>

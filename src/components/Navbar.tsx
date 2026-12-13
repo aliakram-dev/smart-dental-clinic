@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { clinic, cta, navbar, navLinks, routes } from "@/data/clinic";
 import { buttonPrimary, container } from "./ui";
 
@@ -31,7 +31,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-ivory/90 backdrop-blur-md">
       <nav className={`${container} flex h-16 items-center justify-between md:h-20`} aria-label={navbar.mainLabel}>
         <Link href={routes.home} aria-label={navbar.homeLabel} className="flex shrink-0 items-center">
           <Image
@@ -41,12 +41,12 @@ export default function Navbar() {
             alt={clinic.logo.full.alt}
             loading="eager" // logo is always visible in the header
             sizes="180px"
-            className="h-12 w-auto md:h-14"
+            className="h-11 w-auto md:h-13"
           />
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden items-center gap-1 md:flex lg:gap-2">
+        {/* Desktop links: the active page gets an amber underline. */}
+        <div className="hidden items-center gap-1 md:flex lg:gap-3">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -54,8 +54,8 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium transition-colors duration-200 hover:bg-soft hover:text-primary ${
-                  active ? "bg-soft text-primary" : "text-ink"
+                className={`inline-flex min-h-11 items-center px-3 text-[15px] font-medium underline-offset-[10px] transition-colors duration-200 hover:text-ink ${
+                  active ? "text-ink underline decoration-accent decoration-2" : "text-ink/70"
                 }`}
               >
                 {link.label}
@@ -63,50 +63,55 @@ export default function Navbar() {
             );
           })}
           {/* Wrapper controls visibility: buttonPrimary's inline-flex would override a "hidden" on the link itself. */}
-          <div className="ml-2 hidden lg:block">
-            <Link href={routes.book} className={buttonPrimary}>
+          <div className="ml-3 hidden lg:block">
+            <Link href={routes.book} className={`${buttonPrimary} min-h-11 px-5 text-[15px]`}>
               {cta.book}
             </Link>
           </div>
         </div>
 
-        {/* Mobile hamburger (44px+ touch target) */}
+        {/* Mobile menu button (48px touch target) */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? navbar.closeMenu : navbar.openMenu}
-          className="inline-flex size-12 cursor-pointer items-center justify-center rounded-xl text-ink transition-colors hover:bg-soft md:hidden"
+          className="-mr-2 inline-flex size-12 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5 md:hidden"
         >
           {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         </button>
       </nav>
 
-      {/* Mobile menu panel */}
-      <div id="mobile-menu" hidden={!open} className="border-t border-slate-100 bg-white shadow-lg md:hidden">
-        <ul className={`${container} flex flex-col gap-1 py-3`}>
+      {/* Mobile menu: large serif links, like a printed menu card. */}
+      <div id="mobile-menu" hidden={!open} className="border-t border-ink/10 bg-ivory md:hidden">
+        <ul className={`${container} flex flex-col py-4`}>
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
-              <li key={link.href}>
+              <li key={link.href} className="border-b border-ink/10 last:border-b-0">
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-12 items-center rounded-xl px-3 text-base font-medium hover:bg-soft hover:text-primary ${
-                    active ? "bg-soft text-primary" : "text-ink"
+                  className={`flex min-h-14 items-center justify-between font-serif text-2xl ${
+                    active ? "text-primary" : "text-ink"
                   }`}
                 >
                   {link.label}
+                  {active && <span aria-hidden className="size-2 rounded-full bg-accent" />}
                 </Link>
               </li>
             );
           })}
-          <li className="pt-2">
+          <li className="mt-4 grid gap-3">
             <Link href={routes.book} onClick={() => setOpen(false)} className={`${buttonPrimary} w-full`}>
               {cta.book}
             </Link>
+            <a href={clinic.phone.href} className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-medium text-muted">
+              <Phone className="size-4" aria-hidden />
+              {clinic.phone.display}
+            </a>
           </li>
         </ul>
       </div>

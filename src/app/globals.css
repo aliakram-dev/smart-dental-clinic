@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
-/* Brand tokens from brand.md (locked). Exposed as Tailwind colors: bg-primary, text-muted, etc. */
+/*
+ * Design tokens: "warm boutique" direction (ui-ux-pro-max redesign).
+ * Ivory paper surfaces, deep teal-ink text, the logo's teal as the action colour,
+ * and its amber only for small accents (rules, stars, focus on dark bands).
+ */
 @theme {
-  --color-primary: #0f766e;
-  --color-primary-dark: #115e59;
-  --color-accent: #f59e0b;
-  --color-soft: #f0fdfa;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
+  --color-ivory: #fbf8f3; /* page background */
+  --color-sand: #f2ebe0; /* raised / alternate sections */
+  --color-ink: #0b3b3c; /* primary text and dark bands */
+  --color-muted: #55635f; /* secondary text, 5.3:1 on sand */
+  --color-primary: #0f766e; /* logo teal: links, highlights */
+  --color-primary-dark: #0b5c56;
+  --color-accent: #f59e0b; /* logo amber: decorative only, never body text on light */
+  --color-soft: #f2ebe0; /* alias of sand for older class names */
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
   /* Height of the mobile sticky call bar; the chatbot sits above it. */
-  --spacing-callbar: 3.75rem;
+  --spacing-callbar: 4rem;
 }
 
 html {
-  /* Keeps anchored section headings clear of the sticky navbar. */
-  scroll-padding-top: 5rem;
+  /* Keeps anchored headings clear of the sticky navbar. */
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -27,9 +34,14 @@ html {
 }
 
 body {
-  @apply bg-white text-ink antialiased;
+  @apply bg-ivory text-ink antialiased;
   font-size: 1rem;
   line-height: 1.6;
+}
+
+/* Fraunces is an optical-size font: large headlines get the finer display cut automatically. */
+.font-serif {
+  font-optical-sizing: auto;
 }
 
 /* Visible keyboard focus everywhere (never removed). */
@@ -38,17 +50,26 @@ body {
   outline-offset: 3px;
   border-radius: 0.5rem;
 }
+/* Teal is too dark to see on ink bands and photos, so focus turns amber there. */
+.on-dark :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
 
 /* Scroll-reveal. Content is visible by default; <Reveal> adds .reveal-pending only after its
    script has run and the block is below the screen, so nothing stays hidden if scripts fail. */
 .reveal {
   transition:
-    opacity 400ms ease-out,
-    transform 400ms ease-out;
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.reveal-pending {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(20px);
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -58,4 +79,12 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Hide the scrollbar on swipe rows (they stay scrollable by touch, wheel and keyboard). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
