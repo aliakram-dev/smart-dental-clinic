@@ -6,8 +6,8 @@ import { buttonPrimary, buttonSecondary } from "./ui";
 export default function BookingInfo() {
   const { aside } = bookingForm;
   return (
-    <aside className="flex flex-col gap-6">
-      <div className="rounded-2xl bg-soft p-6 md:p-8">
+    <aside className="flex flex-col gap-4 md:gap-6">
+      <div className="rounded-2xl bg-soft p-5 md:p-8">
         <h2 className="text-lg font-bold text-ink">{aside.title}</h2>
         <ol className="mt-4 space-y-4">
           {aside.steps.map((step, i) => (
@@ -21,7 +21,7 @@ export default function BookingInfo() {
         </ol>
       </div>
 
-      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8">
+      <div className="rounded-2xl border border-slate-900/[0.08] bg-white p-5 md:p-8">
         <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
           <Clock className="size-5 text-primary" aria-hidden />
           {aside.hoursTitle}

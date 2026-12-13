@@ -1,31 +1,29 @@
 import Link from "next/link";
-import { CalendarCheck, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { routes, services, servicesSection } from "@/data/clinic";
 import Reveal from "./Reveal";
-import { buttonSecondary, container, sectionPadding } from "./ui";
+import { card, container, label, sectionPadding, textLink } from "./ui";
 
 /** Services page: one detailed card per treatment, with price and a booking shortcut. */
 export default function ServiceDetails() {
   return (
     <section aria-labelledby="page-title" className={`bg-white ${sectionPadding}`}>
-      <ul className={`${container} grid gap-6 md:grid-cols-2`}>
+      <ul className={`${container} grid gap-4 md:grid-cols-2 md:gap-6`}>
         {services.map(({ slug, name, details, expect, price, icon: Icon }) => (
           <li key={slug} id={slug} className="scroll-mt-24">
             <Reveal className="h-full">
-              <article className="flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8">
-                <div className="flex items-start gap-4">
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-soft text-primary">
-                    <Icon className="size-6" aria-hidden />
-                  </span>
+              <article className={`${card} flex h-full flex-col p-5 md:p-8`}>
+                <div className="flex items-start gap-3">
+                  <Icon className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
                   <div className="min-w-0">
-                    <h2 className="text-xl font-bold text-ink">{name}</h2>
-                    <p className="mt-1 text-base font-bold text-primary">{price}</p>
+                    <h2 className="text-lg font-bold text-ink md:text-xl">{name}</h2>
+                    <p className="mt-0.5 text-base font-bold text-primary tabular-nums">{price}</p>
                   </div>
                 </div>
 
-                <p className="mt-4 text-base text-muted">{details}</p>
+                <p className="mt-3 text-base text-muted">{details}</p>
 
-                <h3 className="mt-5 text-sm font-semibold uppercase tracking-wider text-ink">
+                <h3 className={`mt-4 ${label}`}>
                   {servicesSection.expectTitle}
                 </h3>
                 <ul className="mt-2 space-y-2">
@@ -38,14 +36,14 @@ export default function ServiceDetails() {
                 </ul>
 
                 {/* mt-auto pins the button to the card bottom so buttons line up across a row. */}
-                <div className="mt-auto pt-6">
+                <div className="mt-auto pt-4">
                   <Link
                     href={`${routes.book}?service=${slug}`}
-                    className={`${buttonSecondary} w-full sm:w-auto`}
+                    className={textLink}
                     aria-label={`${servicesSection.bookThis}: ${name}`}
                   >
-                    <CalendarCheck className="size-5" aria-hidden />
                     {servicesSection.bookThis}
+                    <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 </div>
               </article>

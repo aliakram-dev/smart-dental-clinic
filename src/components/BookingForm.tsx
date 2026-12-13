@@ -115,17 +115,17 @@ export default function BookingForm() {
     ];
 
     return (
-      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8">
+      <div className="rounded-2xl border border-slate-900/[0.08] bg-white p-5 md:p-8">
         <CheckCircle2 className="size-12 text-primary" aria-hidden />
         <h2 ref={successRef} tabIndex={-1} className="mt-4 text-2xl font-bold text-ink focus:outline-none">
           {bookingForm.success.title}
         </h2>
         <p className="mt-2 text-base text-muted">{bookingForm.success.text}</p>
 
-        <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-ink">
+        <h3 className="mt-6 text-sm font-semibold text-ink">
           {bookingForm.success.summaryTitle}
         </h3>
-        <dl className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-100">
+        <dl className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-900/[0.08]">
           {rows.map(([label, value]) => (
             <div key={label} className="flex flex-col gap-0.5 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
               <dt className="text-sm text-muted">{label}</dt>
@@ -160,7 +160,7 @@ export default function BookingForm() {
       onSubmit={onSubmit}
       noValidate // we show our own accessible messages instead of browser bubbles
       aria-labelledby="booking-form-title"
-      className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8"
+      className="rounded-2xl border border-slate-900/[0.08] bg-white p-5 md:p-8"
     >
       <h2 id="booking-form-title" className="text-xl font-bold text-ink">
         {bookingForm.formTitle}

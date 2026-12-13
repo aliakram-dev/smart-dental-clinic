@@ -8,7 +8,7 @@ const linkClass = "inline-flex min-h-11 items-center text-base text-ink transiti
 export default function Footer() {
   return (
     <footer className="border-t border-teal-100 bg-soft">
-      <div className={`${container} grid gap-10 py-12 md:grid-cols-3 md:py-16`}>
+      <div className={`${container} grid gap-8 py-10 md:grid-cols-3 md:py-16`}>
         <div>
           <Image
             src={clinic.logo.full.src}
@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
 
         <nav aria-labelledby="footer-links-title">
-          <h2 id="footer-links-title" className="text-sm font-semibold uppercase tracking-wider text-primary">
+          <h2 id="footer-links-title" className="text-sm font-semibold text-ink">
             {footer.linksTitle}
           </h2>
           <ul className="mt-3">
@@ -42,7 +42,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">{footer.contactTitle}</h2>
+          <h2 className="text-sm font-semibold text-ink">{footer.contactTitle}</h2>
           <ul className="mt-3">
             <li>
               <a href={clinic.phone.href} className={linkClass}>
@@ -57,7 +57,7 @@ export default function Footer() {
             <li className="py-2 text-base text-muted">{clinic.address}</li>
           </ul>
 
-          <h2 className="mt-4 text-sm font-semibold uppercase tracking-wider text-primary">{footer.hoursTitle}</h2>
+          <h2 className="mt-4 text-sm font-semibold text-ink">{footer.hoursTitle}</h2>
           <ul className="mt-2 space-y-1 text-base text-muted">
             {clinic.timings.map((t) => (
               <li key={t.days}>

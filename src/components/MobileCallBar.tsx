@@ -3,7 +3,7 @@ import { chatbot, clinic, cta, mobileBar } from "@/data/clinic";
 import OpenChatButton from "./OpenChatButton";
 
 const barButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-[15px] font-semibold transition-colors duration-200";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[15px] font-semibold transition-colors duration-200";
 
 /**
  * Sticky bottom bar, mobile only (hidden from md: up): Call, WhatsApp and Chat in one slim row.

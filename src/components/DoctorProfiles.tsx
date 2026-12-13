@@ -9,14 +9,14 @@ import { buttonPrimary, container, sectionPadding } from "./ui";
 export default function DoctorProfiles() {
   return (
     <section aria-labelledby="page-title" className={`bg-white ${sectionPadding}`}>
-      <div className={`${container} flex flex-col gap-8 lg:gap-10`}>
+      <div className={`${container} flex flex-col gap-6 lg:gap-10`}>
         {doctorsSection.doctors.map((doctor) => (
           <Reveal key={doctor.slug}>
             <article
               id={doctor.slug}
-              className="grid scroll-mt-24 grid-cols-1 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm md:grid-cols-5"
+              className="grid scroll-mt-24 grid-cols-1 overflow-hidden rounded-2xl border border-slate-900/[0.08] bg-white md:grid-cols-5"
             >
-              <div className="relative aspect-[4/5] sm:aspect-[4/3] md:col-span-2 md:aspect-auto md:min-h-96">
+              <div className="relative aspect-[4/3] md:col-span-2 md:aspect-auto md:min-h-96">
                 <Image
                   src={doctor.image.src}
                   alt={doctor.image.alt}
@@ -26,7 +26,7 @@ export default function DoctorProfiles() {
                 />
               </div>
 
-              <div className="flex flex-col p-6 md:col-span-3 md:p-10">
+              <div className="flex flex-col p-5 md:col-span-3 md:p-10">
                 <span className="self-start rounded-full bg-soft px-3 py-1 text-sm font-semibold text-primary">
                   {doctor.role}
                 </span>
@@ -36,9 +36,9 @@ export default function DoctorProfiles() {
                   {doctor.credentials}
                 </p>
 
-                <p className="mt-5 text-base text-ink md:text-lg">{doctor.bio}</p>
+                <p className="mt-4 text-base text-ink md:text-lg">{doctor.bio}</p>
 
-                <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-ink">
+                <h3 className="mt-5 text-sm font-semibold text-ink">
                   {doctorsSection.treatsTitle}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">

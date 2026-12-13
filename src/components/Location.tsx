@@ -13,9 +13,9 @@ export default function Location() {
       <div className={container}>
         <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col gap-6">
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8">
+            <div className="rounded-2xl border border-slate-900/[0.08] bg-white p-5 md:p-8">
               {/* Address */}
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">
+              <h2 className="text-sm font-semibold text-muted">
                 {locationSection.addressLabel}
               </h2>
               <p className="mt-2 flex items-start gap-3 text-lg font-semibold text-ink">
@@ -27,7 +27,7 @@ export default function Location() {
               </p>
 
               {/* Opening hours */}
-              <h2 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
+              <h2 className="mt-6 text-sm font-semibold text-muted">
                 {locationSection.timingsLabel}
               </h2>
               <dl className="mt-2 space-y-2">
@@ -43,7 +43,7 @@ export default function Location() {
               </dl>
 
               {/* Contact */}
-              <h2 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
+              <h2 className="mt-6 text-sm font-semibold text-muted">
                 {locationSection.contactLabel}
               </h2>
               <ul className="mt-1">
@@ -89,7 +89,7 @@ export default function Location() {
           </div>
 
           {/* Map: lazy iframe with a soft-teal background while it loads. */}
-          <div className="min-h-80 overflow-hidden rounded-2xl bg-soft shadow-sm ring-1 ring-slate-900/5 lg:min-h-0">
+          <div className="min-h-80 overflow-hidden rounded-2xl border border-slate-900/[0.08] bg-soft lg:min-h-0">
             <iframe
               src={locationSection.mapEmbedSrc}
               title={locationSection.mapTitle}
