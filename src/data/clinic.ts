@@ -170,12 +170,14 @@ export type Service = {
   expect: string[]; // "What to expect" bullet points
   price: string;
   icon: LucideIcon;
+  image: { src: string; width: number; height: number; alt: string }; // photo from public/assets
   featured?: boolean; // shown in the Home page preview
 };
 
 export const services: Service[] = [
   {
     slug: "checkup",
+    image: { src: "/assets/service-checkup.jpg", width: 1600, height: 1067, alt: "Dentist checking a smiling patient's teeth with a mouth mirror" },
     name: "Dental checkup & consultation",
     description: "A full exam of your teeth and gums with a clear treatment plan.",
     details:
@@ -191,6 +193,7 @@ export const services: Service[] = [
   },
   {
     slug: "scaling",
+    image: { src: "/assets/service-scaling.jpg", width: 1600, height: 1067, alt: "Gloved hand holding a dental scaler used to clean teeth" },
     name: "Scaling & polishing",
     description: "Removes plaque and stains to keep your gums healthy.",
     details:
@@ -205,6 +208,7 @@ export const services: Service[] = [
   },
   {
     slug: "filling",
+    image: { src: "/assets/service-filling.jpg", width: 1600, height: 1067, alt: "Curing light setting a tooth filling while the patient wears protective glasses" },
     name: "Tooth filling",
     description: "Repairs cavities with tooth-coloured fillings that blend in.",
     details:
@@ -219,6 +223,7 @@ export const services: Service[] = [
   },
   {
     slug: "root-canal",
+    image: { src: "/assets/service-root-canal.jpg", width: 1600, height: 1067, alt: "Dentist showing a patient their dental X-ray on a tablet" },
     name: "Root canal treatment",
     description: "Saves an infected tooth and relieves pain, under local anaesthesia.",
     details:
@@ -234,6 +239,7 @@ export const services: Service[] = [
   },
   {
     slug: "extraction",
+    image: { src: "/assets/service-extraction.jpg", width: 1600, height: 1067, alt: "Sterile dental instruments and tooth models laid out on a blue cloth" },
     name: "Tooth extraction",
     description: "Gentle removal of damaged or wisdom teeth, with aftercare advice.",
     details:
@@ -248,6 +254,7 @@ export const services: Service[] = [
   },
   {
     slug: "whitening",
+    image: { src: "/assets/service-whitening.jpg", width: 1600, height: 1067, alt: "Dentist matching a patient's tooth colour with a shade guide" },
     name: "Teeth whitening",
     description: "Brightens your smile by several shades in a single visit.",
     details:
@@ -262,6 +269,7 @@ export const services: Service[] = [
   },
   {
     slug: "braces",
+    image: { src: "/assets/service-braces.jpg", width: 1600, height: 1067, alt: "Dentist adjusting braces on a teeth model" },
     name: "Braces",
     description: "Straightens teeth and corrects your bite, planned by our orthodontist.",
     details:

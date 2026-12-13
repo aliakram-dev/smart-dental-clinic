@@ -35,13 +35,20 @@ export default function Services() {
           <div>
             {/* Compact tappable rows: icon, name, price, chevron. */}
             <ul className={`${card} divide-y divide-slate-900/[0.08]`}>
-              {featured.map(({ slug, name, description, price, icon: Icon }) => (
+              {featured.map(({ slug, name, description, price, image }) => (
                 <li key={slug}>
                   <Link
                     href={`${routes.services}#${slug}`}
                     className="flex items-center gap-4 px-4 py-4 transition-colors duration-200 first:rounded-t-2xl hover:bg-soft md:px-6 md:py-5"
                   >
-                    <Icon className="size-5 shrink-0 text-primary" aria-hidden />
+                    <Image
+                      src={image.src}
+                      width={image.width}
+                      height={image.height}
+                      alt=""
+                      sizes="96px"
+                      className="size-16 shrink-0 rounded-xl object-cover md:size-20"
+                    />
                     <span className="min-w-0 flex-1">
                       <span className="block text-base font-semibold text-ink">{name}</span>
                       <span className="mt-0.5 block text-sm text-muted">{description}</span>
