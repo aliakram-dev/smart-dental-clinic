@@ -88,7 +88,7 @@ export const navbar = {
 export const pages = {
   home: {
     title: `${clinic.name} | ${clinic.tagline}`,
-    description: `Dental clinic in ${clinic.address}. Checkups, fillings, root canals, whitening and braces. Demo project – fictional business.`,
+    description: `Dental clinic in ${clinic.address}. Checkups, fillings, root canals, whitening and braces. Demo project â€“ fictional business.`,
   },
   services: {
     title: "Dental Services",
@@ -437,7 +437,7 @@ export const ctaBanner = {
   text: "Book a checkup for PKR 1,500. We will confirm your time on WhatsApp.",
 } as const;
 
-// ---------- Booking form (UI only – nothing is sent or stored) ----------
+// ---------- Booking form (UI only â€“ nothing is sent or stored) ----------
 export const bookingForm = {
   formTitle: "Your details",
   requiredNote: "Fields marked * are required.",
@@ -449,9 +449,9 @@ export const bookingForm = {
     doctor: { label: "Preferred doctor", noPreference: "No preference" },
     date: { label: "Preferred date", hint: "Monday to Saturday. We are closed on Sundays." },
     time: { label: "Preferred time" },
-    notes: { label: "Anything we should know?", placeholder: "Optional: pain, sensitivity, previous treatment…" },
+    notes: { label: "Anything we should know?", placeholder: "Optional: pain, sensitivity, previous treatmentâ€¦" },
   },
-  timeSlots: ["Morning (10 AM – 1 PM)", "Afternoon (1 PM – 5 PM)", "Evening (5 PM – 9 PM)"],
+  timeSlots: ["Morning (10 AM â€“ 1 PM)", "Afternoon (1 PM â€“ 5 PM)", "Evening (5 PM â€“ 9 PM)"],
   errors: {
     name: "Please enter your name.",
     phone: "Please enter a valid phone number (at least 10 digits).",
@@ -463,7 +463,7 @@ export const bookingForm = {
     summary: "Please fix the highlighted fields.",
   },
   submit: "Request appointment",
-  submitting: "Sending request…",
+  submitting: "Sending requestâ€¦",
   success: {
     title: "Request ready",
     text: "This is a demo, so nothing has been sent yet. Tap the button below to send your request to the clinic on WhatsApp.",
