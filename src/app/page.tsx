@@ -1,3 +1,13 @@
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+
 export default function Home() {
-  return <main id="main" />;
+  return (
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+      </main>
+    </>
+  );
 }
