@@ -16,10 +16,16 @@ export default function TrustStats() {
 
           <dl className="mt-8 grid gap-4 sm:grid-cols-3">
             {trust.stats.map(({ value, label, icon: Icon }) => (
-              <div key={label} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-900/5">
-                <Icon className="size-6 text-primary" aria-hidden />
+              <div
+                key={label}
+                // Mobile: compact row (icon left). sm+: stacked card.
+                className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-900/5 sm:block sm:p-5"
+              >
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-soft sm:size-auto sm:bg-transparent">
+                  <Icon className="size-6 text-primary" aria-hidden />
+                </span>
                 {/* Label (dt) comes first for valid markup; flex-col-reverse shows the number on top. */}
-                <div className="mt-3 flex flex-col-reverse">
+                <div className="flex flex-col-reverse sm:mt-3">
                   <dt className="mt-1 text-sm font-medium text-muted">{label}</dt>
                   <dd className="text-3xl font-bold text-ink">{value}</dd>
                 </div>

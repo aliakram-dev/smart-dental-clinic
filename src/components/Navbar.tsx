@@ -49,14 +49,17 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href={clinic.whatsapp.bookingHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${buttonPrimary} ml-2 hidden lg:inline-flex`}
-          >
-            {cta.book}
-          </a>
+          {/* Wrapper controls visibility: buttonPrimary's inline-flex would override a "hidden" on the link itself. */}
+          <div className="ml-2 hidden lg:block">
+            <a
+              href={clinic.whatsapp.bookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonPrimary}
+            >
+              {cta.book}
+            </a>
+          </div>
         </div>
 
         {/* Mobile hamburger (44px+ touch target) */}

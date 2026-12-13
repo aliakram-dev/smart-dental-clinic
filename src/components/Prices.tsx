@@ -26,10 +26,10 @@ export default function Prices() {
                 <caption className="sr-only">{pricesSection.tableCaption}</caption>
                 <thead className="bg-soft">
                   <tr>
-                    <th scope="col" className="px-5 py-3 text-sm font-semibold text-primary md:px-6">
+                    <th scope="col" className="px-4 py-3 text-sm font-semibold text-primary md:px-6">
                       {pricesSection.serviceHeader}
                     </th>
-                    <th scope="col" className="px-5 py-3 text-right text-sm font-semibold text-primary md:px-6">
+                    <th scope="col" className="px-4 py-3 text-right text-sm font-semibold text-primary md:px-6">
                       {pricesSection.priceHeader}
                     </th>
                   </tr>
@@ -37,10 +37,10 @@ export default function Prices() {
                 <tbody className="divide-y divide-slate-100">
                   {services.map((service) => (
                     <tr key={service.name} className="transition-colors duration-150 hover:bg-slate-50">
-                      <th scope="row" className="px-5 py-4 text-base font-medium text-ink md:px-6">
+                      <th scope="row" className="px-4 py-4 text-base font-medium text-ink md:px-6">
                         {service.name}
                       </th>
-                      <td className="px-5 py-4 text-right text-base font-bold whitespace-nowrap text-primary tabular-nums md:px-6">
+                      <td className="px-4 py-4 text-right text-base font-bold text-primary tabular-nums sm:whitespace-nowrap md:px-6">
                         {service.price}
                       </td>
                     </tr>
