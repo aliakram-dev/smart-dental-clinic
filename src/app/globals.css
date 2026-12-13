@@ -39,22 +39,23 @@ body {
   border-radius: 0.5rem;
 }
 
-/* Scroll-reveal: hidden until <Reveal> adds .is-visible. */
+/* Scroll-reveal. Content is visible by default; <Reveal> adds .reveal-pending only after its
+   script has run and the block is below the screen, so nothing stays hidden if scripts fail. */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
   transition:
     opacity 400ms ease-out,
     transform 400ms ease-out;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal {
+    transition: none;
+  }
+  .reveal.reveal-pending {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }
