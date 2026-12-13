@@ -3,65 +3,60 @@ import Link from "next/link";
 import { CalendarCheck, Check, GraduationCap } from "lucide-react";
 import { doctorsSection, routes } from "@/data/clinic";
 import Reveal from "./Reveal";
-import { buttonPrimary, container, sectionPadding } from "./ui";
+import { Eyebrow } from "./SectionHeading";
+import { buttonPrimary, container } from "./ui";
 
-/** Doctors page: one large profile per dentist. Photo sits left on desktop, on top on mobile. */
+/** Doctors page: one large profile per dentist. Portrait and text swap sides on desktop. */
 export default function DoctorProfiles() {
   return (
-    <section aria-labelledby="page-title" className={`bg-white ${sectionPadding}`}>
-      <div className={`${container} flex flex-col gap-6 lg:gap-10`}>
-        {doctorsSection.doctors.map((doctor) => (
-          <Reveal key={doctor.slug}>
-            <article
-              id={doctor.slug}
-              className="grid scroll-mt-24 grid-cols-1 overflow-hidden rounded-2xl border border-slate-900/[0.08] bg-white md:grid-cols-5"
-            >
-              <div className="relative aspect-[4/3] md:col-span-2 md:aspect-auto md:min-h-96">
+    <section aria-labelledby="page-title" className="pb-8 md:pb-12">
+      <div className={container}>
+        {doctorsSection.doctors.map((doctor, i) => (
+          <article
+            key={doctor.slug}
+            id={doctor.slug}
+            className="scroll-mt-24 border-b border-ink/10 py-12 last:border-b-0 md:py-20"
+          >
+            <Reveal className="grid items-center gap-8 md:grid-cols-12 lg:gap-16">
+              <div className={`overflow-hidden rounded-3xl bg-sand md:col-span-5 ${i % 2 ? "md:order-2" : ""}`}>
                 <Image
                   src={doctor.image.src}
+                  width={doctor.image.width}
+                  height={doctor.image.height}
                   alt={doctor.image.alt}
-                  fill
                   sizes="(min-width: 768px) 40vw, 100vw"
-                  className="object-cover object-[50%_20%]"
+                  className="aspect-[4/5] w-full object-cover object-[50%_20%]"
                 />
               </div>
 
-              <div className="flex flex-col p-5 md:col-span-3 md:p-10">
-                <span className="self-start rounded-lg bg-soft px-2.5 py-1 text-sm font-semibold text-primary">
-                  {doctor.role}
-                </span>
-                <h2 className="mt-3 text-2xl font-bold text-ink md:text-3xl">{doctor.name}</h2>
-                <p className="mt-2 flex items-center gap-2 text-base font-medium text-muted">
+              <div className="md:col-span-7">
+                <Eyebrow>{doctor.role}</Eyebrow>
+                <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.015em] text-ink md:text-5xl">
+                  {doctor.name}
+                </h2>
+                <p className="mt-3 flex items-center gap-2 text-base font-medium text-muted">
                   <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
                   {doctor.credentials}
                 </p>
+                <p className="mt-6 text-base text-ink/85 md:text-lg">{doctor.bio}</p>
 
-                <p className="mt-4 text-base text-ink md:text-lg">{doctor.bio}</p>
-
-                <h3 className="mt-5 text-sm font-semibold text-ink">
-                  {doctorsSection.treatsTitle}
-                </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
+                <h3 className="mt-8 text-sm font-semibold text-ink">{doctorsSection.treatsTitle}</h3>
+                <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
                   {doctor.treats.map((t) => (
-                    <li
-                      key={t}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-900/[0.08] bg-white px-3 py-1.5 text-sm font-medium text-ink"
-                    >
-                      <Check className="size-4 text-primary" aria-hidden />
+                    <li key={t} className="flex min-h-12 items-center gap-3 text-base text-ink">
+                      <Check className="size-4 shrink-0 text-primary" aria-hidden />
                       {t}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 md:mt-auto md:pt-8">
-                  <Link href={`${routes.book}?doctor=${doctor.slug}`} className={`${buttonPrimary} w-full sm:w-auto`}>
-                    <CalendarCheck className="size-5" aria-hidden />
-                    {doctorsSection.bookWith(doctor.name)}
-                  </Link>
-                </div>
+                <Link href={`${routes.book}?doctor=${doctor.slug}`} className={`${buttonPrimary} mt-8 w-full sm:w-auto`}>
+                  <CalendarCheck className="size-5" aria-hidden />
+                  {doctorsSection.bookWith(doctor.name)}
+                </Link>
               </div>
-            </article>
-          </Reveal>
+            </Reveal>
+          </article>
         ))}
       </div>
     </section>

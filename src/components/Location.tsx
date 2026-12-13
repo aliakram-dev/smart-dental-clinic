@@ -1,106 +1,94 @@
 import Image from "next/image";
-import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { Mail, MessageCircle, Navigation, Phone } from "lucide-react";
 import { clinic, cta, locationSection } from "@/data/clinic";
 import Reveal from "./Reveal";
-import { buttonSecondary, container, sectionPadding } from "./ui";
+import { buttonPrimary, card, container, sectionPadding } from "./ui";
 
 const linkClass =
-  "flex min-h-11 items-center gap-3 rounded-lg text-base text-ink transition-colors duration-200 hover:text-primary";
+  "flex min-h-12 items-center gap-3 text-base text-ink transition-colors duration-200 hover:text-primary";
 
+/** Contact page: details card and photo on the left, the map on the right. */
 export default function Location() {
   return (
-    <section aria-label={locationSection.label} className={`bg-white ${sectionPadding}`}>
-      <div className={container}>
-        <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="flex flex-col gap-6">
-            <div className="rounded-2xl border border-slate-900/[0.08] bg-white p-5 md:p-8">
-              {/* Address */}
-              <h2 className="text-sm font-semibold text-muted">
-                {locationSection.addressLabel}
-              </h2>
-              <p className="mt-2 flex items-start gap-3 text-lg font-semibold text-ink">
-                <MapPin className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
-                <span>
-                  {clinic.name}
-                  <span className="block text-base font-normal text-muted">{clinic.address}</span>
-                </span>
-              </p>
+    <section aria-label={locationSection.label} className={sectionPadding}>
+      <Reveal className={`${container} grid gap-6 lg:grid-cols-12 lg:gap-8`}>
+        <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className={`${card} p-6 md:p-8`}>
+            {/* Address */}
+            <h2 className="text-sm font-semibold text-muted">{locationSection.addressLabel}</h2>
+            <p className="mt-2 font-serif text-2xl leading-tight text-ink">{clinic.name}</p>
+            <p className="mt-1 text-base text-muted">{clinic.address}</p>
 
-              {/* Opening hours */}
-              <h2 className="mt-6 text-sm font-semibold text-muted">
-                {locationSection.timingsLabel}
-              </h2>
-              <dl className="mt-2 space-y-2">
-                {clinic.timings.map((t) => (
-                  <div key={t.days} className="flex items-start gap-3">
-                    <Clock className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
-                    <div className="flex flex-1 flex-wrap justify-between gap-x-4">
-                      <dt className="text-base text-ink">{t.days}</dt>
-                      <dd className="text-base font-semibold text-ink">{t.hours}</dd>
-                    </div>
-                  </div>
-                ))}
-              </dl>
+            {/* Opening hours */}
+            <h2 className="mt-8 text-sm font-semibold text-muted">{locationSection.timingsLabel}</h2>
+            <dl className="mt-2">
+              {clinic.timings.map((t) => (
+                <div
+                  key={t.days}
+                  className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 border-b border-ink/10 py-2 last:border-b-0"
+                >
+                  <dt className="text-base text-ink">{t.days}</dt>
+                  <dd className="text-base font-semibold text-ink tabular-nums">{t.hours}</dd>
+                </div>
+              ))}
+            </dl>
 
-              {/* Contact */}
-              <h2 className="mt-6 text-sm font-semibold text-muted">
-                {locationSection.contactLabel}
-              </h2>
-              <ul className="mt-1">
-                <li>
-                  <a href={clinic.phone.href} className={linkClass}>
-                    <Phone className="size-5 shrink-0 text-primary" aria-hidden />
-                    {clinic.phone.display}
-                  </a>
-                </li>
-                <li>
-                  <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    <MessageCircle className="size-5 shrink-0 text-primary" aria-hidden />
-                    {cta.whatsapp}: {clinic.whatsapp.display}
-                  </a>
-                </li>
-                <li>
-                  <a href={clinic.email.href} className={`${linkClass} break-all`}>
-                    <Mail className="size-5 shrink-0 text-primary" aria-hidden />
-                    {clinic.email.display}
-                  </a>
-                </li>
-              </ul>
+            {/* Contact */}
+            <h2 className="mt-8 text-sm font-semibold text-muted">{locationSection.contactLabel}</h2>
+            <ul className="mt-1 divide-y divide-ink/10">
+              <li>
+                <a href={clinic.phone.href} className={linkClass}>
+                  <Phone className="size-4 shrink-0 text-primary" aria-hidden />
+                  {clinic.phone.display}
+                </a>
+              </li>
+              <li>
+                <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <MessageCircle className="size-4 shrink-0 text-primary" aria-hidden />
+                  {cta.whatsapp}: {clinic.whatsapp.display}
+                </a>
+              </li>
+              <li>
+                <a href={clinic.email.href} className={`${linkClass} break-all`}>
+                  <Mail className="size-4 shrink-0 text-primary" aria-hidden />
+                  {clinic.email.display}
+                </a>
+              </li>
+            </ul>
 
-              <a
-                href={locationSection.directionsHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${buttonSecondary} mt-6 w-full sm:w-auto`}
-              >
-                <Navigation className="size-5" aria-hidden />
-                {locationSection.directionsLabel}
-              </a>
-            </div>
-
-            <Image
-              src={locationSection.image.src}
-              width={locationSection.image.width}
-              height={locationSection.image.height}
-              alt={locationSection.image.alt}
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="aspect-video w-full rounded-2xl object-cover"
-            />
+            <a
+              href={locationSection.directionsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${buttonPrimary} mt-8 w-full sm:w-auto`}
+            >
+              <Navigation className="size-5" aria-hidden />
+              {locationSection.directionsLabel}
+            </a>
           </div>
 
-          {/* Map: lazy iframe with a soft-teal background while it loads. */}
-          <div className="min-h-80 overflow-hidden rounded-2xl border border-slate-900/[0.08] bg-soft lg:min-h-0">
-            <iframe
-              src={locationSection.mapEmbedSrc}
-              title={locationSection.mapTitle}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full min-h-80 w-full border-0"
-              allowFullScreen
-            />
-          </div>
-        </Reveal>
-      </div>
+          <Image
+            src={locationSection.image.src}
+            width={locationSection.image.width}
+            height={locationSection.image.height}
+            alt={locationSection.image.alt}
+            sizes="(min-width: 1024px) 480px, 100vw"
+            className="aspect-[16/10] w-full rounded-3xl object-cover"
+          />
+        </div>
+
+        {/* Map: lazy iframe with a sand background while it loads. */}
+        <div className="min-h-96 overflow-hidden rounded-3xl border border-ink/10 bg-sand lg:col-span-7 lg:min-h-0">
+          <iframe
+            src={locationSection.mapEmbedSrc}
+            title={locationSection.mapTitle}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full min-h-96 w-full border-0"
+            allowFullScreen
+          />
+        </div>
+      </Reveal>
     </section>
   );
 }

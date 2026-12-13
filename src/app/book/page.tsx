@@ -12,9 +12,9 @@ export default function BookPage() {
   return (
     <>
       <PageHeader eyebrow={eyebrow} heading={heading} intro={intro} />
-      <section aria-labelledby="page-title" className={`bg-white ${sectionPadding}`}>
+      <section aria-labelledby="page-title" className={sectionPadding}>
         {/* Form first on mobile; info panel moves to the right on desktop. */}
-        <div className={`${container} grid gap-8 lg:grid-cols-12 lg:gap-10`}>
+        <div className={`${container} grid items-start gap-8 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-8">
             <BookingForm />
           </div>

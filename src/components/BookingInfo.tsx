@@ -1,47 +1,47 @@
 import { Clock, MessageCircle, Phone } from "lucide-react";
 import { bookingForm, clinic, cta } from "@/data/clinic";
-import { buttonPrimary, buttonSecondary } from "./ui";
+import { buttonOnDark, buttonOutlineOnDark } from "./ui";
 
-/** Side panel on the Book page: next steps, hours and direct contact options. */
+/** Side panel on the Book page: next steps, hours and direct contact options, on a dark ink card. */
 export default function BookingInfo() {
   const { aside } = bookingForm;
   return (
-    <aside className="flex flex-col gap-4 md:gap-6">
-      <div className="rounded-2xl bg-soft p-5 md:p-8">
-        <h2 className="text-lg font-bold text-ink">{aside.title}</h2>
-        <ol className="mt-4 space-y-4">
-          {aside.steps.map((step, i) => (
-            <li key={step} className="flex items-start gap-3 text-base text-ink">
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
-                {i + 1}
-              </span>
-              <span className="pt-1">{step}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <aside className="on-dark rounded-3xl bg-ink p-6 text-ivory md:p-8 lg:sticky lg:top-28">
+      <h2 className="font-serif text-2xl">{aside.title}</h2>
+      <ol className="mt-6 space-y-5">
+        {aside.steps.map((step, i) => (
+          <li key={step} className="flex items-start gap-4 text-base">
+            <span className="w-9 shrink-0 font-serif text-2xl leading-none text-accent tabular-nums" aria-hidden>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="text-ivory/85">{step}</span>
+          </li>
+        ))}
+      </ol>
 
-      <div className="rounded-2xl border border-slate-900/[0.08] bg-white p-5 md:p-8">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
-          <Clock className="size-5 text-primary" aria-hidden />
+      <div className="mt-8 border-t border-ivory/15 pt-6">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-ivory/70">
+          <Clock className="size-4" aria-hidden />
           {aside.hoursTitle}
         </h2>
         <dl className="mt-3 space-y-2">
           {clinic.timings.map((t) => (
             <div key={t.days} className="flex flex-wrap justify-between gap-x-4 text-base">
-              <dt className="text-muted">{t.days}</dt>
-              <dd className="font-semibold text-ink">{t.hours}</dd>
+              <dt className="text-ivory/75">{t.days}</dt>
+              <dd className="font-semibold tabular-nums">{t.hours}</dd>
             </div>
           ))}
         </dl>
+      </div>
 
-        <h2 className="mt-6 text-lg font-bold text-ink">{aside.preferCall}</h2>
-        <div className="mt-3 flex flex-col gap-3">
-          <a href={clinic.phone.href} className={buttonPrimary}>
+      <div className="mt-8 border-t border-ivory/15 pt-6">
+        <h2 className="font-serif text-xl">{aside.preferCall}</h2>
+        <div className="mt-4 flex flex-col gap-3">
+          <a href={clinic.phone.href} className={buttonOnDark}>
             <Phone className="size-5" aria-hidden />
             {cta.call}
           </a>
-          <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+          <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={buttonOutlineOnDark}>
             <MessageCircle className="size-5" aria-hidden />
             {cta.whatsapp}
           </a>

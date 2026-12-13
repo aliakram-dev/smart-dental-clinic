@@ -11,18 +11,20 @@ type Props = {
   image?: { src: string; width: number; height: number; alt: string };
 };
 
-/** Title banner for inner pages: breadcrumb, H1 and intro. Optional photo on desktop only. */
+/** Title banner for inner pages: breadcrumb, serif H1 and intro. Optional portrait photo on desktop only. */
 export default function PageHeader({ eyebrow, heading, intro, image }: Props) {
   const homeLabel = navLinks.find((l) => l.href === routes.home)?.label;
 
   return (
-    <section aria-labelledby="page-title" className="bg-soft">
-      <div className={`${container} grid items-center gap-10 py-8 md:py-14 ${image ? "lg:grid-cols-2 lg:py-16" : ""}`}>
-        <div>
+    <section aria-labelledby="page-title" className="border-b border-ink/10">
+      <div
+        className={`${container} grid items-center gap-10 py-10 md:py-16 lg:py-20 ${image ? "lg:grid-cols-12 lg:gap-16" : ""}`}
+      >
+        <div className={image ? "lg:col-span-7" : "max-w-3xl"}>
           <nav aria-label={navbar.breadcrumbLabel}>
-            <ol className="flex items-center gap-1 text-sm text-muted">
+            <ol className="flex items-center gap-1.5 text-sm text-muted">
               <li>
-                <Link href={routes.home} className="rounded hover:text-primary">
+                <Link href={routes.home} className="inline-flex min-h-6 items-center rounded hover:text-primary">
                   {homeLabel}
                 </Link>
               </li>
@@ -34,10 +36,13 @@ export default function PageHeader({ eyebrow, heading, intro, image }: Props) {
               </li>
             </ol>
           </nav>
-          <h1 id="page-title" className="mt-3 text-[2rem] leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          <h1
+            id="page-title"
+            className="mt-6 font-serif text-[2.5rem] leading-[1.05] font-normal tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl"
+          >
             {heading}
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-muted md:mt-4 md:text-lg">{intro}</p>
+          <p className="mt-5 max-w-2xl text-base text-muted md:text-lg">{intro}</p>
         </div>
 
         {image && (
@@ -47,8 +52,8 @@ export default function PageHeader({ eyebrow, heading, intro, image }: Props) {
             height={image.height}
             alt={image.alt}
             preload // above the fold on desktop
-            sizes="(min-width: 1024px) 560px, 0px"
-            className="hidden aspect-[16/10] w-full rounded-2xl object-cover object-[50%_30%] lg:block"
+            sizes="(min-width: 1024px) 480px, 0px"
+            className="hidden aspect-[4/5] max-h-[520px] w-full rounded-3xl object-cover object-[50%_35%] lg:col-span-5 lg:block"
           />
         )}
       </div>
