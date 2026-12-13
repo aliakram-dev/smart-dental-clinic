@@ -27,7 +27,7 @@ export default function DoctorProfiles() {
               </div>
 
               <div className="flex flex-col p-5 md:col-span-3 md:p-10">
-                <span className="self-start rounded-full bg-soft px-3 py-1 text-sm font-semibold text-primary">
+                <span className="self-start rounded-lg bg-soft px-2.5 py-1 text-sm font-semibold text-primary">
                   {doctor.role}
                 </span>
                 <h2 className="mt-3 text-2xl font-bold text-ink md:text-3xl">{doctor.name}</h2>
@@ -45,7 +45,7 @@ export default function DoctorProfiles() {
                   {doctor.treats.map((t) => (
                     <li
                       key={t}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-soft px-3 py-1.5 text-sm font-medium text-ink"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-900/[0.08] bg-white px-3 py-1.5 text-sm font-medium text-ink"
                     >
                       <Check className="size-4 text-primary" aria-hidden />
                       {t}

@@ -21,7 +21,7 @@ export default function MobileCallBar() {
       >
         <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
           <a href={clinic.phone.href} className={`${barButton} bg-primary text-white active:bg-primary-dark`}>
-            <Phone className="size-[18px]" aria-hidden />
+            <Phone className="size-5" aria-hidden />
             {cta.call}
           </a>
           <a
@@ -30,7 +30,7 @@ export default function MobileCallBar() {
             rel="noopener noreferrer"
             className={`${barButton} border border-primary/30 text-primary active:bg-soft`}
           >
-            <MessageCircle className="size-[18px]" aria-hidden />
+            <MessageCircle className="size-5" aria-hidden />
             {cta.whatsapp}
           </a>
           <OpenChatButton className={`${barButton} w-11 cursor-pointer bg-soft px-0 text-primary active:bg-teal-100`}>

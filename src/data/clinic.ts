@@ -48,8 +48,8 @@ export const clinic = {
 
 // Shared button labels used in several sections.
 export const cta = {
-  book: "Book Appointment",
-  chat: "Chat With Us",
+  book: "Book appointment",
+  chat: "Chat with us",
   call: "Call Now",
   whatsapp: "WhatsApp",
 } as const;
@@ -290,6 +290,7 @@ export const servicesSection = {
   title: "Complete dental care under one roof",
   subtitle: "From routine checkups to braces, all treatments are done in-house by our own dentists.",
   viewAll: "View all services",
+  priceLabel: "Price",
   expectTitle: "What to expect",
   bookThis: "Book this treatment",
   image: {
@@ -362,7 +363,6 @@ export const testimonialsSection = {
   eyebrow: "Reviews",
   title: "What our patients say",
   subtitle: "Sample reviews for this demo website.",
-  ratingLabel: "Rated 5 out of 5",
   reviews: [
     {
       name: "Sana M.",
@@ -383,12 +383,6 @@ export const testimonialsSection = {
         "Booking on WhatsApp took a minute and the price was exactly what the website said. Friendly staff too.",
     },
   ],
-  image: {
-    src: "/assets/patient-consultation.jpg",
-    width: 5469,
-    height: 8203,
-    alt: "Patient talking with a dental assistant in the clinic lounge",
-  },
 } as const;
 
 // ---------- 8. Location ----------
@@ -424,7 +418,7 @@ export const footer = {
 export const chatbot = {
   title: "Smile Care Assistant",
   status: "Usually replies instantly",
-  greeting: "Hi! How can we help you today? Ask about treatments, prices or timings.",
+  greeting: "Hi, how can we help today? Ask about treatments, prices or timings",
   autoReply: "Thanks! Our AI assistant will be connected soon.",
   placeholder: "Type your message…",
   inputLabel: "Your message",

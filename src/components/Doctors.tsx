@@ -9,7 +9,7 @@ import { card, container, sectionPadding, textLink } from "./ui";
 /** Home page preview: compact side-by-side cards (photo left, details right) linking to full profiles. */
 export default function Doctors() {
   return (
-    <section aria-labelledby="doctors-title" className={`bg-soft ${sectionPadding}`}>
+    <section aria-labelledby="doctors-title" className={`bg-white ${sectionPadding}`}>
       <div className={container}>
         <Reveal>
           <SectionHeading
@@ -17,10 +17,11 @@ export default function Doctors() {
             eyebrow={doctorsSection.eyebrow}
             title={doctorsSection.title}
             subtitle={doctorsSection.subtitle}
+            action={{ href: routes.doctors, label: doctorsSection.viewAll }}
           />
         </Reveal>
 
-        <Reveal className="mx-auto mt-8 grid max-w-4xl gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+        <Reveal className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
           {doctorsSection.doctors.map((doctor) => (
             <Link
               key={doctor.slug}
@@ -50,7 +51,7 @@ export default function Doctors() {
           ))}
         </Reveal>
 
-        <div className="mt-4 md:mt-8 md:text-center">
+        <div className="mt-4 md:hidden">
           <Link href={routes.doctors} className={textLink}>
             {doctorsSection.viewAll}
             <ArrowRight className="size-4" aria-hidden />

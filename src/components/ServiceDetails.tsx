@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { routes, services, servicesSection } from "@/data/clinic";
+import PriceLeader from "./PriceLeader";
 import Reveal from "./Reveal";
 import { card, container, label, sectionPadding, textLink } from "./ui";
 
@@ -25,11 +26,13 @@ export default function ServiceDetails() {
                 <div className="flex flex-1 flex-col p-5 md:p-8">
                   <div className="flex items-start gap-3">
                     <Icon className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
-                    <div className="min-w-0">
-                      <h2 className="text-lg font-bold text-ink md:text-xl">{name}</h2>
-                      <p className="mt-0.5 text-base font-bold text-primary tabular-nums">{price}</p>
-                    </div>
+                    <h2 className="min-w-0 text-lg font-bold text-ink md:text-xl">{name}</h2>
                   </div>
+                  <p className="mt-2 flex items-baseline gap-2 text-base">
+                    <span className="text-muted">{servicesSection.priceLabel}</span>
+                    <PriceLeader />
+                    <span className="font-bold text-primary tabular-nums">{price}</span>
+                  </p>
 
                   <p className="mt-3 text-base text-muted">{details}</p>
 

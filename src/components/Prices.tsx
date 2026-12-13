@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
 import { cta, pricesSection, routes, services } from "@/data/clinic";
+import PriceLeader from "./PriceLeader";
 import Reveal from "./Reveal";
 import { buttonPrimary, card, container, sectionPadding } from "./ui";
 
@@ -22,7 +23,7 @@ export default function Prices() {
                   <div key={service.slug} className="flex items-baseline gap-3 py-3.5 md:py-4">
                     <dt className="min-w-0 text-base text-ink">{service.name}</dt>
                     {/* Dotted leader: the signature detail, decorative only. */}
-                    <span aria-hidden className="min-w-6 flex-1 translate-y-[-4px] border-b-2 border-dotted border-slate-300" />
+                    <PriceLeader />
                     {/* Each side of a price range stays on one line; a range may only break at the dash. */}
                     <dd className="max-w-[9.5rem] shrink-0 text-right text-base font-bold text-primary tabular-nums sm:max-w-none">
                       {service.price.split(" – ").map((part, i) => (

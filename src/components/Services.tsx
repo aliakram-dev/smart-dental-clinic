@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { routes, services, servicesSection } from "@/data/clinic";
 import Reveal from "./Reveal";
+import PriceLeader from "./PriceLeader";
 import SectionHeading from "./SectionHeading";
 import { card, container, sectionPadding, textLink } from "./ui";
 
@@ -19,6 +20,7 @@ export default function Services() {
             eyebrow={servicesSection.eyebrow}
             title={servicesSection.title}
             subtitle={servicesSection.subtitle}
+            action={{ href: routes.services, label: servicesSection.viewAll }}
           />
         </Reveal>
 
@@ -52,7 +54,11 @@ export default function Services() {
                     <span className="min-w-0 flex-1">
                       <span className="block text-base font-semibold text-ink">{name}</span>
                       <span className="mt-0.5 block text-sm text-muted">{description}</span>
-                      <span className="mt-1 block text-sm font-semibold text-primary tabular-nums">{price}</span>
+                      <span className="mt-2 flex items-baseline gap-2 text-sm">
+                        <span className="text-muted">{servicesSection.priceLabel}</span>
+                        <PriceLeader />
+                        <span className="font-semibold text-primary tabular-nums">{price}</span>
+                      </span>
                     </span>
                     <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden />
                   </Link>
@@ -60,7 +66,7 @@ export default function Services() {
               ))}
             </ul>
 
-            <Link href={routes.services} className={`${textLink} mt-4`}>
+            <Link href={routes.services} className={`${textLink} mt-4 md:hidden`}>
               {servicesSection.viewAll}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
