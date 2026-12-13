@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Brand tokens from brand.md (locked). Exposed as Tailwind colors: bg-primary, text-muted, etc. */
+@theme {
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-accent: #f59e0b;
+  --color-soft: #f0fdfa;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Height of the mobile sticky call bar; the chatbot sits above it. */
+  --spacing-callbar: 4.5rem;
+}
+
+html {
+  /* Keeps anchored section headings clear of the sticky navbar. */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Visible keyboard focus everywhere (never removed). */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Scroll-reveal: hidden until <Reveal> adds .is-visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 400ms ease-out,
+    transform 400ms ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
