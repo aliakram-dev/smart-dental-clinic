@@ -54,7 +54,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-[15px] font-medium transition-colors duration-200 hover:bg-soft hover:text-primary ${
+                className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium transition-colors duration-200 hover:bg-soft hover:text-primary ${
                   active ? "bg-soft text-primary" : "text-ink"
                 }`}
               >

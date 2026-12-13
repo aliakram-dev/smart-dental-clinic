@@ -14,7 +14,7 @@ export default function DoctorProfiles() {
           <Reveal key={doctor.slug}>
             <article
               id={doctor.slug}
-              className="grid scroll-mt-24 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm md:grid-cols-5"
+              className="grid scroll-mt-24 grid-cols-1 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm md:grid-cols-5"
             >
               <div className="relative aspect-[4/5] sm:aspect-[4/3] md:col-span-2 md:aspect-auto md:min-h-96">
                 <Image
