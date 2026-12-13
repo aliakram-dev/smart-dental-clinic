@@ -12,7 +12,7 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   /* Height of the mobile sticky call bar; the chatbot sits above it. */
-  --spacing-callbar: 4.5rem;
+  --spacing-callbar: 3.75rem;
 }
 
 html {

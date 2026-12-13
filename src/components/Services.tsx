@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { routes, services, servicesSection } from "@/data/clinic";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { buttonSecondary, container, sectionPadding } from "./ui";
+import { card, container, sectionPadding, textLink } from "./ui";
 
 // Home page preview: only the featured services; the full list lives on /services.
 const featured = services.filter((s) => s.featured);
@@ -22,41 +22,43 @@ export default function Services() {
           />
         </Reveal>
 
-        {/* 3 featured cards + 1 photo tile = one even row of 4 on desktop, 2x2 on tablet. */}
-        <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          <div className="relative min-h-56 overflow-hidden rounded-2xl">
-            <Image
-              src={servicesSection.image.src}
-              alt={servicesSection.image.alt}
-              fill
-              sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
+        <Reveal className="mt-8 grid gap-6 md:mt-12 lg:grid-cols-2 lg:items-center lg:gap-10">
+          <Image
+            src={servicesSection.image.src}
+            width={servicesSection.image.width}
+            height={servicesSection.image.height}
+            alt={servicesSection.image.alt}
+            sizes="(min-width: 1024px) 540px, 100vw"
+            className="hidden aspect-[4/3] w-full rounded-2xl object-cover object-[50%_30%] lg:block"
+          />
+
+          <div>
+            {/* Compact tappable rows: icon, name, price, chevron. */}
+            <ul className={`${card} divide-y divide-slate-900/[0.08]`}>
+              {featured.map(({ slug, name, description, price, icon: Icon }) => (
+                <li key={slug}>
+                  <Link
+                    href={`${routes.services}#${slug}`}
+                    className="flex items-center gap-4 px-4 py-4 transition-colors duration-200 first:rounded-t-2xl hover:bg-soft md:px-6 md:py-5"
+                  >
+                    <Icon className="size-5 shrink-0 text-primary" aria-hidden />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold text-ink">{name}</span>
+                      <span className="mt-0.5 block text-sm text-muted">{description}</span>
+                      <span className="mt-1 block text-sm font-semibold text-primary tabular-nums">{price}</span>
+                    </span>
+                    <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link href={routes.services} className={`${textLink} mt-4`}>
+              {servicesSection.viewAll}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
-
-          {/* role="list" keeps list semantics, which some browsers drop with display: contents. */}
-          <ul role="list" className="contents">
-            {featured.map(({ name, description, icon: Icon }) => (
-              <li
-                key={name}
-                className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
-              >
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-soft text-primary">
-                  <Icon className="size-6" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-lg font-bold text-ink">{name}</h3>
-                <p className="mt-2 text-base text-muted">{description}</p>
-              </li>
-            ))}
-          </ul>
         </Reveal>
-
-        <div className="mt-10 text-center">
-          <Link href={routes.services} className={`${buttonSecondary} w-full sm:w-auto`}>
-            {servicesSection.viewAll}
-            <ArrowRight className="size-5" aria-hidden />
-          </Link>
-        </div>
       </div>
     </section>
   );

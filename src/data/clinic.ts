@@ -4,16 +4,13 @@
  * Business details come from brand.md (DEMO – fictional business).
  */
 import {
-  Award,
   Bandage,
   ClipboardCheck,
   ToothbrushSparkles,
   ShieldPlus,
   Smile,
   Sparkles,
-  Star,
   Syringe,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -133,7 +130,9 @@ export const hero = {
   title: "Healthy smiles, gentle care.",
   subtitle:
     "Checkups, fillings, root canals, whitening and braces from experienced dentists who explain every step before they begin.",
-  ratingText: "4.9 / 5 rating from 5,000+ patients",
+  rating: "4.9 / 5",
+  ratingNote: "from 5,000+ patients",
+  ratingLabel: "Rated 4.9 out of 5 by more than 5,000 patients",
   image: {
     src: "/assets/hero-dentist.jpg",
     width: 1920,
@@ -143,16 +142,16 @@ export const hero = {
 } as const;
 
 // ---------- 3. Trust stats ----------
-export type Stat = { value: string; label: string; icon: LucideIcon };
+export type Stat = { value: string; label: string };
 
 export const trust = {
-  title: "Trusted by thousands of families in Lahore",
+  title: "10 years of gentle dentistry in Gulberg",
   subtitle:
     "A calm, clean clinic where every treatment is explained clearly and priced upfront.",
   stats: [
-    { value: "10+", label: "Years of experience", icon: Award },
-    { value: "5,000+", label: "Patients treated", icon: Users },
-    { value: "4.9 / 5", label: "Patient rating", icon: Star },
+    { value: "10+", label: "Years of experience" },
+    { value: "5,000+", label: "Patients treated" },
+    { value: "4.9 / 5", label: "Patient rating" },
   ] satisfies Stat[],
   image: {
     src: "/assets/clinic-team.jpg",
@@ -299,6 +298,7 @@ export const doctorsSection = {
   title: "Meet your dentists",
   subtitle: "Qualified, experienced and known for their gentle approach.",
   viewAll: "View doctor profiles",
+  viewProfile: "View profile",
   treatsTitle: "Treats",
   bookWith: (name: string) => `Book with ${name}`,
   doctors: [

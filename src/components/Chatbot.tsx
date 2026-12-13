@@ -77,7 +77,7 @@ export default function Chatbot() {
 
   return (
     <>
-      {/* Floating button: sits above the mobile call bar, bottom-right on desktop. Hidden on mobile while the full-screen chat is open. */}
+      {/* Floating button on tablet/desktop only. On phones the chat opens from the bottom bar instead. */}
       <button
         ref={toggleRef}
         type="button"
@@ -85,9 +85,7 @@ export default function Chatbot() {
         aria-label={open ? chatbot.closeLabel : chatbot.openLabel}
         aria-expanded={open}
         aria-controls="chatbot-panel"
-        className={`fixed right-4 bottom-[calc(var(--spacing-callbar)+env(safe-area-inset-bottom)+1rem)] z-50 size-14 cursor-pointer items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-slate-900/20 transition-colors duration-200 hover:bg-primary-dark md:right-6 md:bottom-6 md:flex ${
-          open ? "hidden" : "flex"
-        }`}
+        className="fixed right-6 bottom-6 z-50 hidden size-14 cursor-pointer items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-slate-900/15 transition-colors duration-200 hover:bg-primary-dark md:flex"
       >
         {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-6" aria-hidden />}
       </button>
@@ -97,7 +95,7 @@ export default function Chatbot() {
           id="chatbot-panel"
           role="dialog"
           aria-labelledby="chatbot-title"
-          className="fixed inset-x-0 top-0 bottom-[calc(var(--spacing-callbar)+env(safe-area-inset-bottom))] z-50 flex flex-col bg-white md:inset-auto md:right-6 md:bottom-24 md:h-[min(560px,calc(100dvh-8rem))] md:w-[380px] md:overflow-hidden md:rounded-2xl md:border md:border-slate-200 md:shadow-2xl md:shadow-slate-900/20"
+          className="fixed inset-x-0 top-0 bottom-[calc(var(--spacing-callbar)+env(safe-area-inset-bottom))] z-50 flex flex-col bg-white md:inset-auto md:right-6 md:bottom-24 md:h-[min(560px,calc(100dvh-8rem))] md:w-[380px] md:overflow-hidden md:rounded-2xl md:border md:border-slate-900/10 md:shadow-xl md:shadow-slate-900/10"
         >
           {/* Header */}
           <div className="flex items-center gap-3 border-b border-slate-100 bg-primary px-4 py-3 text-white">

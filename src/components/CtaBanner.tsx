@@ -9,12 +9,12 @@ export default function CtaBanner() {
   return (
     <section aria-labelledby="cta-title" className={`bg-white ${sectionPadding}`}>
       <Reveal className={container}>
-        <div className="rounded-2xl bg-primary px-6 py-10 text-center text-white md:px-12 md:py-14">
+        <div className="rounded-2xl bg-primary px-5 py-8 text-center text-white md:px-12 md:py-14">
           <h2 id="cta-title" className="text-2xl font-bold tracking-tight md:text-3xl">
             {ctaBanner.title}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-teal-50 md:text-lg">{ctaBanner.text}</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:mt-8">
             <Link href={routes.book} className={`${buttonOnDark} w-full sm:w-auto`}>
               <CalendarCheck className="size-5" aria-hidden />
               {cta.book}
