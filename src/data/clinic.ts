@@ -3,17 +3,6 @@
  * Every string shown on the site lives here, so components stay presentation-only.
  * Business details come from brand.md (DEMO – fictional business).
  */
-import {
-  Bandage,
-  ClipboardCheck,
-  ToothbrushSparkles,
-  ShieldPlus,
-  Smile,
-  Sparkles,
-  Syringe,
-  type LucideIcon,
-} from "lucide-react";
-
 // ---------- Core business info ----------
 const phoneDigits = "923000000000"; // international format, no "+" (used by tel: and wa.me)
 
@@ -134,10 +123,10 @@ export const hero = {
   ratingNote: "from 5,000+ patients",
   ratingLabel: "Rated 4.9 out of 5 by more than 5,000 patients",
   image: {
-    src: "/assets/hero-dentist.jpg",
-    width: 1920,
-    height: 1280,
-    alt: "Dentist gently examining a patient at Smile Care Dental",
+    src: "/assets/clinic-room.jpg",
+    width: 6000,
+    height: 4000,
+    alt: "Bright, calm treatment room at Smile Care Dental",
   },
 } as const;
 
@@ -145,6 +134,7 @@ export const hero = {
 export type Stat = { value: string; label: string };
 
 export const trust = {
+  eyebrow: "About the clinic",
   title: "10 years of gentle dentistry in Gulberg",
   subtitle:
     "A calm, clean clinic where every treatment is explained clearly and priced upfront.",
@@ -154,10 +144,10 @@ export const trust = {
     { value: "4.9 / 5", label: "Patient rating" },
   ] satisfies Stat[],
   image: {
-    src: "/assets/clinic-team.jpg",
-    width: 5760,
-    height: 3840,
-    alt: "Smile Care Dental team treating a patient in a modern treatment room",
+    src: "/assets/hero-dentist.jpg",
+    width: 1920,
+    height: 1280,
+    alt: "Dentist gently examining a patient at Smile Care Dental",
   },
 } as const;
 
@@ -169,7 +159,6 @@ export type Service = {
   details: string; // longer text, for the Services page
   expect: string[]; // "What to expect" bullet points
   price: string;
-  icon: LucideIcon;
   image: { src: string; width: number; height: number; alt: string }; // photo from public/assets
   featured?: boolean; // shown in the Home page preview
 };
@@ -189,7 +178,6 @@ export const services: Service[] = [
     ],
     featured: true,
     price: "PKR 1,500",
-    icon: ClipboardCheck,
   },
   {
     slug: "scaling",
@@ -204,7 +192,6 @@ export const services: Service[] = [
       "Advice on brushing and flossing at home",
     ],
     price: "PKR 4,000",
-    icon: ToothbrushSparkles,
   },
   {
     slug: "filling",
@@ -219,7 +206,6 @@ export const services: Service[] = [
       "Usually completed in one visit",
     ],
     price: "PKR 3,500 – 6,000",
-    icon: ShieldPlus,
   },
   {
     slug: "root-canal",
@@ -235,7 +221,6 @@ export const services: Service[] = [
     ],
     featured: true,
     price: "PKR 15,000 – 25,000",
-    icon: Syringe,
   },
   {
     slug: "extraction",
@@ -250,7 +235,6 @@ export const services: Service[] = [
       "Written aftercare instructions",
     ],
     price: "PKR 3,000 – 8,000",
-    icon: Bandage,
   },
   {
     slug: "whitening",
@@ -265,7 +249,6 @@ export const services: Service[] = [
       "Noticeably brighter smile in one session",
     ],
     price: "PKR 20,000",
-    icon: Sparkles,
   },
   {
     slug: "braces",
@@ -281,7 +264,6 @@ export const services: Service[] = [
     ],
     featured: true,
     price: "From PKR 80,000",
-    icon: Smile,
   },
 ];
 
@@ -291,6 +273,7 @@ export const servicesSection = {
   subtitle: "From routine checkups to braces, all treatments are done in-house by our own dentists.",
   viewAll: "View all services",
   priceLabel: "Price",
+  listLabel: "Featured treatments",
   expectTitle: "What to expect",
   bookThis: "Book this treatment",
   image: {
@@ -308,6 +291,13 @@ export const doctorsSection = {
   subtitle: "Qualified, experienced and known for their gentle approach.",
   viewAll: "View doctor profiles",
   viewProfile: "View profile",
+  // Photo for the Doctors page header.
+  headerImage: {
+    src: "/assets/clinic-team.jpg",
+    width: 5760,
+    height: 3840,
+    alt: "Smile Care Dental team treating a patient in a modern treatment room",
+  },
   treatsTitle: "Treats",
   bookWith: (name: string) => `Book with ${name}`,
   doctors: [
@@ -435,8 +425,15 @@ export const mobileBar = {
 
 // ---------- Call-to-action banner (bottom of most pages) ----------
 export const ctaBanner = {
+  eyebrow: "Book a visit",
   title: "Ready for a healthier smile?",
   text: "Book a checkup for PKR 1,500. We will confirm your time on WhatsApp.",
+  image: {
+    src: "/assets/patient-consultation.jpg",
+    width: 5469,
+    height: 8203,
+    alt: "Patient talking with a dental assistant in the clinic lounge",
+  },
 } as const;
 
 // ---------- Booking form (UI only – nothing is sent or stored) ----------

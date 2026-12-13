@@ -1,28 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Phone } from "lucide-react";
 import { clinic, cta, ctaBanner, routes } from "@/data/clinic";
 import Reveal from "./Reveal";
-import { buttonOnDark, buttonOutlineOnDark, container, sectionPadding } from "./ui";
+import { Eyebrow } from "./SectionHeading";
+import { buttonPrimary, buttonSecondary, container, sectionHeading, sectionPadding } from "./ui";
 
-/** Solid teal "book now" band shown near the bottom of most pages. */
+/** Sand card with the booking call to action; a lounge photo fills the right half on desktop. */
 export default function CtaBanner() {
   return (
-    <section aria-labelledby="cta-title" className={`bg-white ${sectionPadding}`}>
+    <section aria-labelledby="cta-title" className={sectionPadding}>
       <Reveal className={container}>
-        <div className="rounded-2xl bg-primary px-5 py-8 text-center text-white md:px-12 md:py-14">
-          <h2 id="cta-title" className="text-2xl font-bold tracking-tight md:text-3xl">
-            {ctaBanner.title}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-teal-50 md:text-lg">{ctaBanner.text}</p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:mt-8">
-            <Link href={routes.book} className={`${buttonOnDark} w-full sm:w-auto`}>
-              <CalendarCheck className="size-5" aria-hidden />
-              {cta.book}
-            </Link>
-            <a href={clinic.phone.href} className={`${buttonOutlineOnDark} w-full sm:w-auto`}>
-              <Phone className="size-5" aria-hidden />
-              {cta.call}
-            </a>
+        <div className="grid overflow-hidden rounded-[2rem] bg-sand lg:grid-cols-2">
+          <div className="px-6 py-12 md:px-12 md:py-16 lg:px-14 lg:py-20">
+            <Eyebrow>{ctaBanner.eyebrow}</Eyebrow>
+            <h2 id="cta-title" className={`mt-4 ${sectionHeading} text-ink`}>
+              {ctaBanner.title}
+            </h2>
+            <p className="mt-4 max-w-md text-base text-muted md:text-lg">{ctaBanner.text}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href={routes.book} className={buttonPrimary}>
+                <CalendarCheck className="size-5" aria-hidden />
+                {cta.book}
+              </Link>
+              <a href={clinic.phone.href} className={buttonSecondary}>
+                <Phone className="size-5" aria-hidden />
+                {cta.call}
+              </a>
+            </div>
+          </div>
+          <div className="relative hidden min-h-96 lg:block">
+            <Image
+              src={ctaBanner.image.src}
+              alt={ctaBanner.image.alt}
+              fill
+              sizes="640px"
+              className="object-cover object-[50%_55%]"
+            />
           </div>
         </div>
       </Reveal>
