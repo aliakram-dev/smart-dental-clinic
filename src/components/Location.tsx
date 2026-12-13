@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { clinic, cta, locationSection } from "@/data/clinic";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 import { buttonSecondary, container, sectionPadding } from "./ui";
 
 const linkClass =
@@ -10,19 +9,15 @@ const linkClass =
 
 export default function Location() {
   return (
-    <section id="location" aria-labelledby="location-title" className={`bg-white ${sectionPadding}`}>
+    <section aria-label={locationSection.label} className={`bg-white ${sectionPadding}`}>
       <div className={container}>
-        <Reveal>
-          <SectionHeading id="location-title" eyebrow={locationSection.eyebrow} title={locationSection.title} />
-        </Reveal>
-
-        <Reveal className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col gap-6">
             <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8">
               {/* Address */}
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">
                 {locationSection.addressLabel}
-              </h3>
+              </h2>
               <p className="mt-2 flex items-start gap-3 text-lg font-semibold text-ink">
                 <MapPin className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
                 <span>
@@ -32,9 +27,9 @@ export default function Location() {
               </p>
 
               {/* Opening hours */}
-              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
+              <h2 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
                 {locationSection.timingsLabel}
-              </h3>
+              </h2>
               <dl className="mt-2 space-y-2">
                 {clinic.timings.map((t) => (
                   <div key={t.days} className="flex items-start gap-3">
@@ -48,9 +43,9 @@ export default function Location() {
               </dl>
 
               {/* Contact */}
-              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
+              <h2 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
                 {locationSection.contactLabel}
-              </h3>
+              </h2>
               <ul className="mt-1">
                 <li>
                   <a href={clinic.phone.href} className={linkClass}>

@@ -10,3 +10,12 @@ const buttonBase =
 export const buttonPrimary = `${buttonBase} bg-primary text-white shadow-sm hover:bg-primary-dark`;
 
 export const buttonSecondary = `${buttonBase} border-2 border-primary bg-white text-primary hover:bg-soft`;
+
+// For use on the solid teal CTA banner.
+export const buttonOnDark = `${buttonBase} bg-white text-primary shadow-sm hover:bg-soft`;
+
+export const buttonOutlineOnDark = `${buttonBase} border-2 border-white text-white hover:bg-primary-dark`;
+
+// Shared form field styles (booking form).
+export const fieldBase =
+  "block min-h-12 w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-muted transition-colors duration-150 focus:border-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0";

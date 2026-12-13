@@ -19,7 +19,6 @@ import {
 
 // ---------- Core business info ----------
 const phoneDigits = "923000000000"; // international format, no "+" (used by tel: and wa.me)
-const bookingMessage = "Hi, I'd like to book an appointment at Smile Care Dental.";
 
 export const clinic = {
   name: "Smile Care Dental Clinic",
@@ -33,8 +32,8 @@ export const clinic = {
   whatsapp: {
     display: "+92 300 0000000",
     href: `https://wa.me/${phoneDigits}`,
-    // "Book Appointment" opens WhatsApp with this message pre-filled (no backend).
-    bookingHref: `https://wa.me/${phoneDigits}?text=${encodeURIComponent(bookingMessage)}`,
+    // Builds a wa.me link with a pre-filled message (used by the booking form's success screen).
+    withMessage: (text: string) => `https://wa.me/${phoneDigits}?text=${encodeURIComponent(text)}`,
   },
   email: {
     display: "hello@smilecaredental.demo",
@@ -58,19 +57,74 @@ export const cta = {
   whatsapp: "WhatsApp",
 } as const;
 
-// ---------- 1. Navbar ----------
+// ---------- Routes ----------
+export const routes = {
+  home: "/",
+  services: "/services",
+  doctors: "/doctors",
+  prices: "/prices",
+  book: "/book",
+  contact: "/contact",
+} as const;
+
+// ---------- Navbar ----------
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Doctors", href: "#doctors" },
-  { label: "Prices", href: "#prices" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Location", href: "#location" },
+  { label: "Home", href: routes.home },
+  { label: "Services", href: routes.services },
+  { label: "Doctors", href: routes.doctors },
+  { label: "Prices", href: routes.prices },
+  { label: "Contact", href: routes.contact },
 ] as const;
 
 export const navbar = {
   homeLabel: "Smile Care Dental â€“ home",
   openMenu: "Open menu",
   closeMenu: "Close menu",
+  mainLabel: "Main",
+  breadcrumbLabel: "Breadcrumb",
+} as const;
+
+// ---------- Page titles (browser tab + search results) and inner-page headers ----------
+export const pages = {
+  home: {
+    title: `${clinic.name} | ${clinic.tagline}`,
+    description: `Dental clinic in ${clinic.address}. Checkups, fillings, root canals, whitening and braces. Demo project – fictional business.`,
+  },
+  services: {
+    title: "Dental Services",
+    description: "Checkups, scaling, fillings, root canals, extractions, whitening and braces at Smile Care Dental, Gulberg III, Lahore.",
+    eyebrow: "Services",
+    heading: "Dental treatments we offer",
+    intro: "Every treatment starts with a clear explanation and an upfront price. Here is what each one involves.",
+  },
+  doctors: {
+    title: "Our Doctors",
+    description: "Meet Dr. Ayesha Khan (Orthodontist) and Dr. Hamza Raza (General Dentist) at Smile Care Dental, Lahore.",
+    eyebrow: "Our doctors",
+    heading: "The dentists who will look after you",
+    intro: "Two qualified dentists, one shared approach: explain everything, rush nothing, and keep you comfortable.",
+  },
+  prices: {
+    title: "Treatment Prices",
+    description: "Clear dental treatment prices in PKR at Smile Care Dental, Gulberg III, Lahore.",
+    eyebrow: "Prices",
+    heading: "Clear prices, no surprises",
+    intro: "All prices are in Pakistani Rupees (PKR). Your dentist confirms the final cost before any treatment starts.",
+  },
+  book: {
+    title: "Book an Appointment",
+    description: "Request a dental appointment at Smile Care Dental, Gulberg III, Lahore.",
+    eyebrow: "Book appointment",
+    heading: "Request your appointment",
+    intro: "Fill in the form and we will confirm your time slot on WhatsApp. It takes less than a minute.",
+  },
+  contact: {
+    title: "Contact & Location",
+    description: "Address, opening hours, phone and WhatsApp for Smile Care Dental, Gulberg III, Lahore.",
+    eyebrow: "Contact",
+    heading: "Visit or contact the clinic",
+    intro: "We are open Monday to Saturday. Call, message us on WhatsApp, or drop by the clinic in Gulberg III.",
+  },
 } as const;
 
 // ---------- 2. Hero ----------
@@ -110,52 +164,115 @@ export const trust = {
 
 // ---------- 4. Services + 6. Prices (same list, so prices never drift) ----------
 export type Service = {
+  slug: string; // used for /book?service=<slug>
   name: string;
-  description: string;
+  description: string; // one line, for cards
+  details: string; // longer text, for the Services page
+  expect: string[]; // "What to expect" bullet points
   price: string;
   icon: LucideIcon;
+  featured?: boolean; // shown in the Home page preview
 };
 
 export const services: Service[] = [
   {
+    slug: "checkup",
     name: "Dental checkup & consultation",
     description: "A full exam of your teeth and gums with a clear treatment plan.",
+    details:
+      "Your dentist examines your teeth, gums and bite, checks for cavities and gum problems, and talks you through anything that needs attention. You leave with a clear plan and a written price for any treatment.",
+    expect: [
+      "Full examination of teeth and gums",
+      "Discussion of any pain or concerns",
+      "Treatment plan with prices before anything starts",
+    ],
+    featured: true,
     price: "PKR 1,500",
     icon: ClipboardCheck,
   },
   {
+    slug: "scaling",
     name: "Scaling & polishing",
     description: "Removes plaque and stains to keep your gums healthy.",
+    details:
+      "Hardened plaque (tartar) is removed from above and just below the gum line, then your teeth are polished to remove surface stains. Regular cleaning helps prevent gum disease and bad breath.",
+    expect: [
+      "Removal of tartar and plaque",
+      "Polishing to lift surface stains",
+      "Advice on brushing and flossing at home",
+    ],
     price: "PKR 4,000",
     icon: ToothbrushSparkles,
   },
   {
+    slug: "filling",
     name: "Tooth filling",
     description: "Repairs cavities with tooth-coloured fillings that blend in.",
+    details:
+      "The decayed part of the tooth is gently removed and the space is filled with tooth-coloured material, so the tooth is strong again and the filling blends in with your smile.",
+    expect: [
+      "Local anaesthetic so you stay comfortable",
+      "Tooth-coloured filling material",
+      "Usually completed in one visit",
+    ],
     price: "PKR 3,500 â€“ 6,000",
     icon: ShieldPlus,
   },
   {
+    slug: "root-canal",
     name: "Root canal treatment",
     description: "Saves an infected tooth and relieves pain, under local anaesthesia.",
+    details:
+      "When the nerve inside a tooth is infected, root canal treatment cleans and seals the inside of the tooth. It relieves the pain and lets you keep your natural tooth instead of losing it.",
+    expect: [
+      "Done under local anaesthesia",
+      "Infection cleaned out and the canals sealed",
+      "Usually one to two visits, depending on the tooth",
+    ],
+    featured: true,
     price: "PKR 15,000 â€“ 25,000",
     icon: Syringe,
   },
   {
+    slug: "extraction",
     name: "Tooth extraction",
     description: "Gentle removal of damaged or wisdom teeth, with aftercare advice.",
+    details:
+      "If a tooth is too damaged to save, or a wisdom tooth is causing problems, it can be removed gently under local anaesthesia. You get clear aftercare instructions to help you heal quickly.",
+    expect: [
+      "Numbing before the procedure",
+      "Gentle removal of the tooth",
+      "Written aftercare instructions",
+    ],
     price: "PKR 3,000 â€“ 8,000",
     icon: Bandage,
   },
   {
+    slug: "whitening",
     name: "Teeth whitening",
     description: "Brightens your smile by several shades in a single visit.",
+    details:
+      "A professional whitening treatment lightens stains from tea, coffee and age. Your dentist checks your teeth first to make sure whitening is safe for you.",
+    expect: [
+      "Check-up first to confirm whitening is suitable",
+      "Gums protected during treatment",
+      "Noticeably brighter smile in one session",
+    ],
     price: "PKR 20,000",
     icon: Sparkles,
   },
   {
+    slug: "braces",
     name: "Braces",
     description: "Straightens teeth and corrects your bite, planned by our orthodontist.",
+    details:
+      "Braces gradually move teeth into the right position to straighten your smile and correct your bite. Our orthodontist plans your treatment and adjusts your braces at regular visits.",
+    expect: [
+      "Assessment and treatment plan by our orthodontist",
+      "Regular adjustment visits",
+      "Retainer advice once treatment ends",
+    ],
+    featured: true,
     price: "From PKR 80,000",
     icon: Smile,
   },
@@ -165,6 +282,9 @@ export const servicesSection = {
   eyebrow: "Services",
   title: "Complete dental care under one roof",
   subtitle: "From routine checkups to braces, all treatments are done in-house by our own dentists.",
+  viewAll: "View all services",
+  expectTitle: "What to expect",
+  bookThis: "Book this treatment",
   image: {
     src: "/assets/services-consultation.jpg",
     width: 4480,
@@ -178,12 +298,18 @@ export const doctorsSection = {
   eyebrow: "Our doctors",
   title: "Meet your dentists",
   subtitle: "Qualified, experienced and known for their gentle approach.",
+  viewAll: "View doctor profiles",
+  treatsTitle: "Treats",
+  bookWith: (name: string) => `Book with ${name}`,
   doctors: [
     {
+      slug: "ayesha-khan",
       name: "Dr. Ayesha Khan",
       credentials: "BDS, FCPS (Orthodontics)",
       role: "Orthodontist",
       focus: "Braces & aligners",
+      bio: "Dr. Ayesha Khan is our orthodontist. She plans and manages braces and aligner treatment, and takes time at every visit to show you how your teeth are moving and what comes next.",
+      treats: ["Braces", "Aligners", "Bite correction"],
       image: {
         src: "/assets/doctor-ayesha.jpg",
         width: 3897,
@@ -192,10 +318,13 @@ export const doctorsSection = {
       },
     },
     {
+      slug: "hamza-raza",
       name: "Dr. Hamza Raza",
       credentials: "BDS",
       role: "General Dentist",
       focus: "Fillings, root canals & checkups",
+      bio: "Dr. Hamza Raza is our general dentist. He looks after everyday dental care, from routine checkups to fillings and root canal treatment, with a calm, gentle approach for nervous patients.",
+      treats: ["Dental checkups", "Fillings", "Root canal treatment"],
       image: {
         src: "/assets/doctor-hamza.jpg",
         width: 4000,
@@ -208,9 +337,6 @@ export const doctorsSection = {
 
 // ---------- 6. Prices ----------
 export const pricesSection = {
-  eyebrow: "Prices",
-  title: "Clear prices, no surprises",
-  subtitle: "All prices are in Pakistani Rupees (PKR).",
   tableCaption: "Treatment prices in PKR",
   serviceHeader: "Treatment",
   priceHeader: "Price",
@@ -259,8 +385,7 @@ export const testimonialsSection = {
 
 // ---------- 8. Location ----------
 export const locationSection = {
-  eyebrow: "Visit us",
-  title: "Find the clinic",
+  label: "Clinic location and contact details",
   addressLabel: "Address",
   timingsLabel: "Opening hours",
   contactLabel: "Contact",
@@ -282,6 +407,7 @@ export const footer = {
   linksTitle: "Quick links",
   contactTitle: "Contact",
   hoursTitle: "Hours",
+  bookLabel: "Book appointment",
   copyright: `Â© ${new Date().getFullYear()} Smile Care Dental Clinic`,
   demoNote: "Demo project â€“ fictional business.",
 } as const;
@@ -303,4 +429,70 @@ export const chatbot = {
 // ---------- Mobile sticky bar ----------
 export const mobileBar = {
   label: "Quick contact",
+} as const;
+
+// ---------- Call-to-action banner (bottom of most pages) ----------
+export const ctaBanner = {
+  title: "Ready for a healthier smile?",
+  text: "Book a checkup for PKR 1,500. We will confirm your time on WhatsApp.",
+} as const;
+
+// ---------- Booking form (UI only – nothing is sent or stored) ----------
+export const bookingForm = {
+  formTitle: "Your details",
+  requiredNote: "Fields marked * are required.",
+  demoNote: "Demo form: nothing is sent or stored. On the next screen you can send your request to the clinic on WhatsApp.",
+  fields: {
+    name: { label: "Full name", placeholder: "e.g. Sara Ahmed", autoComplete: "name" },
+    phone: { label: "Phone / WhatsApp number", placeholder: "03XX XXXXXXX", autoComplete: "tel", hint: "We will confirm your slot on this number." },
+    service: { label: "Treatment", placeholder: "Choose a treatment" },
+    doctor: { label: "Preferred doctor", noPreference: "No preference" },
+    date: { label: "Preferred date", hint: "Monday to Saturday. We are closed on Sundays." },
+    time: { label: "Preferred time" },
+    notes: { label: "Anything we should know?", placeholder: "Optional: pain, sensitivity, previous treatment…" },
+  },
+  timeSlots: ["Morning (10 AM – 1 PM)", "Afternoon (1 PM – 5 PM)", "Evening (5 PM – 9 PM)"],
+  errors: {
+    name: "Please enter your name.",
+    phone: "Please enter a valid phone number (at least 10 digits).",
+    service: "Please choose a treatment.",
+    date: "Please choose a date.",
+    datePast: "Please choose today or a later date.",
+    dateSunday: "We are closed on Sundays. Please choose Monday to Saturday.",
+    time: "Please choose a time.",
+    summary: "Please fix the highlighted fields.",
+  },
+  submit: "Request appointment",
+  submitting: "Sending request…",
+  success: {
+    title: "Request ready",
+    text: "This is a demo, so nothing has been sent yet. Tap the button below to send your request to the clinic on WhatsApp.",
+    summaryTitle: "Your request",
+    whatsapp: "Send on WhatsApp",
+    again: "Make another request",
+  },
+  // Message pre-filled into WhatsApp from the form values.
+  whatsappMessage: (d: { name: string; phone: string; service: string; doctor: string; date: string; time: string; notes: string }) =>
+    [
+      "Hi, I'd like to book an appointment at Smile Care Dental.",
+      `Name: ${d.name}`,
+      `Phone: ${d.phone}`,
+      `Treatment: ${d.service}`,
+      `Doctor: ${d.doctor}`,
+      `Date: ${d.date}`,
+      `Time: ${d.time}`,
+      d.notes ? `Notes: ${d.notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  aside: {
+    title: "What happens next",
+    steps: [
+      "Send your request using this form.",
+      "We confirm your time slot on WhatsApp.",
+      "Visit the clinic in Gulberg III at your chosen time.",
+    ],
+    preferCall: "Prefer to talk to us?",
+    hoursTitle: "Opening hours",
+  },
 } as const;

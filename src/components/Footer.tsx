@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { clinic, footer, navLinks } from "@/data/clinic";
+import Link from "next/link";
+import { clinic, footer, navLinks, routes } from "@/data/clinic";
 import { container } from "./ui";
 
 const linkClass = "inline-flex min-h-11 items-center text-base text-ink transition-colors hover:text-primary";
@@ -27,11 +28,16 @@ export default function Footer() {
           <ul className="mt-3">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className={linkClass}>
+                <Link href={link.href} className={linkClass}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
+            <li>
+              <Link href={routes.book} className={linkClass}>
+                {footer.bookLabel}
+              </Link>
+            </li>
           </ul>
         </nav>
 

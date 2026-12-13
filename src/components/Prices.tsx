@@ -1,24 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
-import { clinic, cta, pricesSection, services } from "@/data/clinic";
+import { cta, pricesSection, routes, services } from "@/data/clinic";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 import { buttonPrimary, container, sectionPadding } from "./ui";
 
 export default function Prices() {
   return (
-    <section id="prices" aria-labelledby="prices-title" className={`bg-white ${sectionPadding}`}>
+    <section aria-label={pricesSection.tableCaption} className={`bg-white ${sectionPadding}`}>
       <div className={container}>
-        <Reveal>
-          <SectionHeading
-            id="prices-title"
-            eyebrow={pricesSection.eyebrow}
-            title={pricesSection.title}
-            subtitle={pricesSection.subtitle}
-          />
-        </Reveal>
-
-        <Reveal className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+        <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
               {/* A real table for screen readers; rows wrap nicely on small screens. */}
@@ -51,15 +42,10 @@ export default function Prices() {
 
             <p className="mt-4 text-sm text-muted">{pricesSection.note}</p>
 
-            <a
-              href={clinic.whatsapp.bookingHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${buttonPrimary} mt-6 w-full sm:w-auto`}
-            >
+            <Link href={routes.book} className={`${buttonPrimary} mt-6 w-full sm:w-auto`}>
               <CalendarCheck className="size-5" aria-hidden />
               {cta.book}
-            </a>
+            </Link>
           </div>
 
           {/* Decorative extra on desktop only; mobile keeps the price list short and focused. */}

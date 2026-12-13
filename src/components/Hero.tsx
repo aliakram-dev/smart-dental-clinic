@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarCheck, MapPin, MessageCircle, Star } from "lucide-react";
-import { clinic, cta, hero } from "@/data/clinic";
+import { cta, hero, routes } from "@/data/clinic";
 import OpenChatButton from "./OpenChatButton";
 import { buttonPrimary, buttonSecondary, container } from "./ui";
 
@@ -24,15 +25,10 @@ export default function Hero() {
           <p className="mt-5 max-w-xl text-lg text-muted">{hero.subtitle}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={clinic.whatsapp.bookingHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${buttonPrimary} w-full sm:w-auto`}
-            >
+            <Link href={routes.book} className={`${buttonPrimary} w-full sm:w-auto`}>
               <CalendarCheck className="size-5" aria-hidden />
               {cta.book}
-            </a>
+            </Link>
             <OpenChatButton className={`${buttonSecondary} w-full sm:w-auto`}>
               <MessageCircle className="size-5" aria-hidden />
               {cta.chat}
