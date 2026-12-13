@@ -1,12 +1,17 @@
 import Image from "next/image";
-import { services, servicesSection } from "@/data/clinic";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { routes, services, servicesSection } from "@/data/clinic";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { container, sectionPadding } from "./ui";
+import { buttonSecondary, container, sectionPadding } from "./ui";
+
+// Home page preview: only the featured services; the full list lives on /services.
+const featured = services.filter((s) => s.featured);
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className={`bg-white ${sectionPadding}`}>
+    <section aria-labelledby="services-title" className={`bg-white ${sectionPadding}`}>
       <div className={container}>
         <Reveal>
           <SectionHeading
@@ -17,7 +22,7 @@ export default function Services() {
           />
         </Reveal>
 
-        {/* 7 service cards + 1 photo tile = 8 cells, so desktop shows two even rows of 4. */}
+        {/* 3 featured cards + 1 photo tile = one even row of 4 on desktop, 2x2 on tablet. */}
         <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           <div className="relative min-h-56 overflow-hidden rounded-2xl">
             <Image
@@ -31,7 +36,7 @@ export default function Services() {
 
           {/* role="list" keeps list semantics, which some browsers drop with display: contents. */}
           <ul role="list" className="contents">
-            {services.map(({ name, description, icon: Icon }) => (
+            {featured.map(({ name, description, icon: Icon }) => (
               <li
                 key={name}
                 className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
@@ -45,6 +50,13 @@ export default function Services() {
             ))}
           </ul>
         </Reveal>
+
+        <div className="mt-10 text-center">
+          <Link href={routes.services} className={`${buttonSecondary} w-full sm:w-auto`}>
+            {servicesSection.viewAll}
+            <ArrowRight className="size-5" aria-hidden />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -1,12 +1,14 @@
 import Image from "next/image";
-import { doctorsSection } from "@/data/clinic";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { doctorsSection, routes } from "@/data/clinic";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { container, sectionPadding } from "./ui";
+import { buttonSecondary, container, sectionPadding } from "./ui";
 
 export default function Doctors() {
   return (
-    <section id="doctors" aria-labelledby="doctors-title" className={`bg-soft ${sectionPadding}`}>
+    <section aria-labelledby="doctors-title" className={`bg-soft ${sectionPadding}`}>
       <div className={container}>
         <Reveal>
           <SectionHeading
@@ -43,6 +45,13 @@ export default function Doctors() {
             </article>
           ))}
         </Reveal>
+
+        <div className="mt-10 text-center">
+          <Link href={routes.doctors} className={`${buttonSecondary} w-full sm:w-auto`}>
+            {doctorsSection.viewAll}
+            <ArrowRight className="size-5" aria-hidden />
+          </Link>
+        </div>
       </div>
     </section>
   );
