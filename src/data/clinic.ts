@@ -54,6 +54,7 @@ export const routes = {
   doctors: "/doctors",
   prices: "/prices",
   book: "/book",
+  faq: "/faq",
   contact: "/contact",
 } as const;
 
@@ -63,6 +64,7 @@ export const navLinks = [
   { label: "Services", href: routes.services },
   { label: "Doctors", href: routes.doctors },
   { label: "Prices", href: routes.prices },
+  { label: "FAQ", href: routes.faq },
   { label: "Contact", href: routes.contact },
 ] as const;
 
@@ -107,6 +109,13 @@ export const pages = {
     eyebrow: "Book appointment",
     heading: "Request your appointment",
     intro: "Fill in the form and we will confirm your time slot on WhatsApp. It takes less than a minute.",
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    description: "Answers about booking, opening hours, prices, payment and dental emergencies at Smile Care Dental, Gulberg III, Lahore.",
+    eyebrow: "FAQ",
+    heading: "Questions patients ask",
+    intro: "Short answers about booking, prices, payment and what to expect. If your question is not here, ask us on WhatsApp.",
   },
   contact: {
     title: "Contact & Location",
@@ -434,6 +443,11 @@ export const faqSection = {
   eyebrow: "FAQ",
   title: "Questions patients ask",
   subtitle: "Short answers to what people ask us most. Anything else, just ask on WhatsApp.",
+  viewAll: "See all questions",
+  // Number of questions shown on the Home page preview.
+  previewCount: 4,
+  stillTitle: "Still have a question?",
+  stillText: "Message us on WhatsApp or call the clinic. We reply during opening hours.",
   items: [
     {
       q: "Do I need to book an appointment?",

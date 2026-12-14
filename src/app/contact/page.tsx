@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import EmergencyBanner from "@/components/EmergencyBanner";
-import Faq from "@/components/Faq";
 import Location from "@/components/Location";
 import PageHeader from "@/components/PageHeader";
 import { ogBase } from "@/data/seo";
@@ -20,7 +19,6 @@ export default function ContactPage() {
       <PageHeader eyebrow={eyebrow} heading={heading} intro={intro} />
       <Location />
       <EmergencyBanner />
-      <Faq />
     </>
   );
 }

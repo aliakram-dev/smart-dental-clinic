@@ -1,7 +1,7 @@
 import CtaBanner from "@/components/CtaBanner";
 import Doctors from "@/components/Doctors";
 import EmergencyBanner from "@/components/EmergencyBanner";
-import Faq from "@/components/Faq";
+import FaqPreview from "@/components/Faq";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
@@ -17,7 +17,7 @@ export default function Home() {
       <Services />
       <Doctors />
       <Testimonials />
-      <Faq withSchema />
+      <FaqPreview />
       <CtaBanner />
     </>
   );
