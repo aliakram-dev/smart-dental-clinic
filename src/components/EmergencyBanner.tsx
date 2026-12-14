@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { MessageCircle, Phone, TriangleAlert } from "lucide-react";
-import { clinic, cta, emergency } from "@/data/clinic";
+import { cta, emergency } from "@/data/clinic";
+import { getContact } from "@/lib/site-data";
 import Reveal from "./Reveal";
 import { buttonOnDark, buttonOutlineOnDark, container, sectionHeading } from "./ui";
 
 /** Dark ink card for urgent cases: the phone number is the main action (tel: link). */
-export default function EmergencyBanner({ className = "" }: { className?: string }) {
+export default async function EmergencyBanner({ className = "" }: { className?: string }) {
+  const contact = await getContact();
   return (
     <section aria-labelledby="emergency-title" className={className}>
       <Reveal className={container}>
@@ -29,7 +31,7 @@ export default function EmergencyBanner({ className = "" }: { className?: string
             <h2 id="emergency-title" className={`mt-4 ${sectionHeading} text-ivory`}>
               {emergency.title}
             </h2>
-            <p className="mt-4 max-w-lg text-base text-ivory/80 md:text-lg">{emergency.text}</p>
+            <p className="mt-4 max-w-lg text-base text-ivory/80 md:text-lg">{contact.emergencyText}</p>
 
             <h3 className="mt-6 text-sm font-semibold text-ivory/70">{emergency.signsLabel}</h3>
             <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -42,15 +44,15 @@ export default function EmergencyBanner({ className = "" }: { className?: string
             </ul>
 
             <div className="mt-8 flex flex-col gap-3 lg:flex-row">
-              <a href={clinic.phone.href} className={buttonOnDark}>
+              <a href={contact.phone.href} className={buttonOnDark}>
                 <Phone className="size-5" aria-hidden />
                 {/* The number never splits; on very narrow screens the line may break before it. */}
                 <span className="text-center">
                   {emergency.callLabel}{" "}
-                  <span className="whitespace-nowrap">{clinic.phone.display}</span>
+                  <span className="whitespace-nowrap">{contact.phone.display}</span>
                 </span>
               </a>
-              <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={buttonOutlineOnDark}>
+              <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className={buttonOutlineOnDark}>
                 <MessageCircle className="size-5" aria-hidden />
                 {cta.whatsapp}
               </a>

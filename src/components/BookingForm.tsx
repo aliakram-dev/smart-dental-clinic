@@ -2,13 +2,18 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, MessageCircle, RotateCcw } from "lucide-react";
-import { bookingForm, clinic, doctorsSection, services } from "@/data/clinic";
+import { createBooking } from "@/app/actions/booking";
+import { bookingForm } from "@/data/clinic";
 import { buttonPrimary, buttonSecondary, fieldBase } from "./ui";
 
 /**
- * UI-only booking form. Validates on blur and on submit, then shows a summary
- * with a "Send on WhatsApp" button. Nothing is sent to a server.
+ * Booking form. Validates on blur and on submit, saves the request to Supabase through
+ * a Server Action, then shows a summary with an optional "Send on WhatsApp" button.
+ * The service and doctor lists come from the database (passed in by the page).
  */
+
+type Option = { slug: string; name: string };
+type Props = { services: Option[]; doctors: Option[]; whatsappHref: string };
 
 type Values = { name: string; phone: string; service: string; doctor: string; date: string; time: string; notes: string };
 type FieldName = keyof Values;
@@ -42,11 +47,12 @@ function validate(v: Values, minDate: string): Errors {
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
-export default function BookingForm() {
+export default function BookingForm({ services, doctors, whatsappHref }: Props) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
+  const [sendError, setSendError] = useState("");
   const [minDate, setMinDate] = useState("");
   const successRef = useRef<HTMLHeadingElement>(null);
 
@@ -55,9 +61,9 @@ export default function BookingForm() {
     setMinDate(todayISO());
     const params = new URLSearchParams(window.location.search);
     const service = services.find((s) => s.slug === params.get("service"));
-    const doctor = doctorsSection.doctors.find((d) => d.slug === params.get("doctor"));
+    const doctor = doctors.find((d) => d.slug === params.get("doctor"));
     setValues((v) => ({ ...v, service: service?.slug ?? v.service, doctor: doctor?.slug ?? v.doctor }));
-  }, []);
+  }, [services, doctors]);
 
   useEffect(() => {
     if (status === "done") successRef.current?.focus();
@@ -72,16 +78,29 @@ export default function BookingForm() {
     setValues((v) => ({ ...v, [name]: ev.target.value }));
   const blur = (name: FieldName) => () => setTouched((t) => ({ ...t, [name]: true }));
 
-  function onSubmit(ev: FormEvent) {
+  async function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     setSubmitted(true);
+    setSendError("");
     const first = FIELD_ORDER.find((n) => errors[n]);
     if (first) {
       document.getElementById(`book-${first}`)?.focus();
       return;
     }
     setStatus("submitting");
-    window.setTimeout(() => setStatus("done"), 800); // fake network delay for realistic feedback
+    // Hidden honeypot field: people never see it, so only bots fill it in.
+    const website = new FormData(ev.currentTarget).get("website");
+    try {
+      const result = await createBooking({ ...values, website: typeof website === "string" ? website : "" });
+      if (result.ok) {
+        setStatus("done");
+        return;
+      }
+      setSendError(result.error);
+    } catch {
+      setSendError(bookingForm.sendError); // network failure
+    }
+    setStatus("idle");
   }
 
   function reset() {
@@ -89,12 +108,13 @@ export default function BookingForm() {
     setTouched({});
     setSubmitted(false);
     setStatus("idle");
+    setSendError("");
   }
 
   // ---------- Success screen ----------
   if (status === "done") {
     const serviceName = services.find((s) => s.slug === values.service)?.name ?? "";
-    const doctorName = doctorsSection.doctors.find((d) => d.slug === values.doctor)?.name ?? f.doctor.noPreference;
+    const doctorName = doctors.find((d) => d.slug === values.doctor)?.name ?? f.doctor.noPreference;
     const summary = {
       name: values.name.trim(),
       phone: values.phone.trim(),
@@ -136,7 +156,7 @@ export default function BookingForm() {
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href={clinic.whatsapp.withMessage(bookingForm.whatsappMessage(summary))}
+            href={`${whatsappHref}?text=${encodeURIComponent(bookingForm.whatsappMessage(summary))}`}
             target="_blank"
             rel="noopener noreferrer"
             className={`${buttonSecondary} w-full sm:w-auto`}
@@ -226,7 +246,7 @@ export default function BookingForm() {
             <SelectWrap>
               <select {...props} value={values.doctor} onChange={set("doctor")}>
                 <option value="">{f.doctor.noPreference}</option>
-                {doctorsSection.doctors.map((d) => (
+                {doctors.map((d) => (
                   <option key={d.slug} value={d.slug}>
                     {d.name}
                   </option>
@@ -282,7 +302,20 @@ export default function BookingForm() {
         </div>
       </div>
 
+      {/* Honeypot: hidden from people and screen readers; a filled value marks a bot. */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="book-website">Website</label>
+        <input id="book-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+
       <p className="mt-6 text-sm text-muted">{bookingForm.demoNote}</p>
+
+      {sendError && (
+        <div role="alert" className="mt-4 flex items-start gap-3 rounded-2xl bg-red-50 p-4 text-base text-red-800">
+          <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden />
+          {sendError}
+        </div>
+      )}
 
       <button
         type="submit"

@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Check } from "lucide-react";
-import { routes, services, servicesSection } from "@/data/clinic";
+import { routes, servicesSection } from "@/data/clinic";
+import { getServices } from "@/lib/site-data";
 import PriceLeader from "./PriceLeader";
 import Reveal from "./Reveal";
 import { buttonSecondary, container } from "./ui";
 
 /** Services page: one editorial row per treatment; photos alternate sides on desktop. */
-export default function ServiceDetails() {
+export default async function ServiceDetails() {
+  const services = await getServices();
   return (
     <section aria-labelledby="page-title" className="pb-8 md:pb-12">
       <ol className={container}>

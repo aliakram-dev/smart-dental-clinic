@@ -2,16 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, CalendarCheck, Check, GraduationCap } from "lucide-react";
 import { doctorsSection, routes } from "@/data/clinic";
+import { getDoctors } from "@/lib/site-data";
 import Reveal from "./Reveal";
 import { Eyebrow } from "./SectionHeading";
 import { buttonPrimary, container } from "./ui";
 
 /** Doctors page: one large profile per dentist. Portrait and text swap sides on desktop. */
-export default function DoctorProfiles() {
+export default async function DoctorProfiles() {
+  const doctors = await getDoctors();
   return (
     <section aria-labelledby="page-title" className="pb-8 md:pb-12">
       <div className={container}>
-        {doctorsSection.doctors.map((doctor, i) => (
+        {doctors.map((doctor, i) => (
           <article
             key={doctor.slug}
             id={doctor.slug}
@@ -38,10 +40,12 @@ export default function DoctorProfiles() {
                   <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
                   {doctor.credentials}
                 </p>
-                <p className="mt-2 flex items-center gap-2 text-base text-muted">
-                  <BadgeCheck className="size-5 shrink-0 text-primary" aria-hidden />
-                  <span className="tabular-nums">{doctorsSection.pmdcLabel(doctor.pmdc)}</span>
-                </p>
+                {doctor.pmdc && (
+                  <p className="mt-2 flex items-center gap-2 text-base text-muted">
+                    <BadgeCheck className="size-5 shrink-0 text-primary" aria-hidden />
+                    <span className="tabular-nums">{doctorsSection.pmdcLabel(doctor.pmdc)}</span>
+                  </p>
+                )}
                 <p className="mt-6 text-base text-ink/85 md:text-lg">{doctor.bio}</p>
 
                 <h3 className="mt-8 text-sm font-semibold text-ink">{doctorsSection.treatsTitle}</h3>

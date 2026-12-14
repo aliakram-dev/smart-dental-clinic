@@ -503,6 +503,10 @@ export const chatbot = {
   openLabel: "Open chat",
   closeLabel: "Close chat",
   typingLabel: "Assistant is typing",
+  // Lead capture: asked once, after the first reply. A message containing a phone number is saved as a lead.
+  askPhone: "Would you like a call back? Type your phone number and our team will contact you during opening hours.",
+  leadSaved: (phone: string) => `Thanks, we have saved ${phone}. Our team will call you during opening hours. (Demo clinic: nobody will actually call.)`,
+  leadError: "Sorry, we could not save your number. Please call us or send a WhatsApp message instead.",
 } as const;
 
 // ---------- Mobile sticky bar ----------
@@ -527,7 +531,8 @@ export const ctaBanner = {
 export const bookingForm = {
   formTitle: "Your details",
   requiredNote: "Fields marked * are required.",
-  demoNote: "Demo form: nothing is sent or stored. On the next screen you can send your request to the clinic on WhatsApp.",
+  demoNote: "Demo website: your request is saved to the clinic's demo database, but this clinic is fictional, so nobody will contact you.",
+  sendError: "Sorry, we could not send your request. Please try again, or call or WhatsApp the clinic.",
   fields: {
     name: { label: "Full name", placeholder: "e.g. Sara Ahmed", autoComplete: "name" },
     phone: { label: "Phone / WhatsApp number", placeholder: "03XX XXXXXXX", autoComplete: "tel", hint: "We will confirm your slot on this number." },
@@ -552,7 +557,7 @@ export const bookingForm = {
   submitting: "Sending request…",
   success: {
     title: "Request sent",
-    text: "Thank you. We will confirm your time slot on WhatsApp during opening hours. (Demo: nothing was actually sent.)",
+    text: "Thank you. Your request has been sent to the clinic. We will confirm your time slot on WhatsApp during opening hours.",
     summaryTitle: "Your request",
     whatsapp: "Also send on WhatsApp",
     again: "Make another request",

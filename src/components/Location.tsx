@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Mail, MessageCircle, Navigation, Phone } from "lucide-react";
 import { clinic, cta, locationSection } from "@/data/clinic";
+import { getContact } from "@/lib/site-data";
 import Reveal from "./Reveal";
 import { buttonPrimary, card, container, sectionPadding } from "./ui";
 
@@ -8,7 +9,8 @@ const linkClass =
   "flex min-h-12 items-center gap-3 text-base text-ink transition-colors duration-200 hover:text-primary";
 
 /** Contact page: details card and photo on the left, the map on the right. */
-export default function Location() {
+export default async function Location() {
+  const contact = await getContact();
   return (
     <section aria-label={locationSection.label} className={sectionPadding}>
       <Reveal className={`${container} grid gap-6 lg:grid-cols-12 lg:gap-8`}>
@@ -17,12 +19,12 @@ export default function Location() {
             {/* Address */}
             <h2 className="text-sm font-semibold text-muted">{locationSection.addressLabel}</h2>
             <p className="mt-2 font-serif text-2xl leading-tight text-ink">{clinic.name}</p>
-            <p className="mt-1 text-base text-muted">{clinic.address}</p>
+            <p className="mt-1 text-base text-muted">{contact.address}</p>
 
             {/* Opening hours */}
             <h2 className="mt-8 text-sm font-semibold text-muted">{locationSection.timingsLabel}</h2>
             <dl className="mt-2">
-              {clinic.timings.map((t) => (
+              {contact.timings.map((t) => (
                 <div
                   key={t.days}
                   className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 border-b border-ink/10 py-2 last:border-b-0"
@@ -37,21 +39,21 @@ export default function Location() {
             <h2 className="mt-8 text-sm font-semibold text-muted">{locationSection.contactLabel}</h2>
             <ul className="mt-1 divide-y divide-ink/10">
               <li>
-                <a href={clinic.phone.href} className={linkClass}>
+                <a href={contact.phone.href} className={linkClass}>
                   <Phone className="size-4 shrink-0 text-primary" aria-hidden />
-                  {clinic.phone.display}
+                  {contact.phone.display}
                 </a>
               </li>
               <li>
-                <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <MessageCircle className="size-4 shrink-0 text-primary" aria-hidden />
-                  {cta.whatsapp}: {clinic.whatsapp.display}
+                  {cta.whatsapp}: {contact.whatsapp.display}
                 </a>
               </li>
               <li>
-                <a href={clinic.email.href} className={`${linkClass} break-all`}>
+                <a href={contact.email.href} className={`${linkClass} break-all`}>
                   <Mail className="size-4 shrink-0 text-primary" aria-hidden />
-                  {clinic.email.display}
+                  {contact.email.display}
                 </a>
               </li>
             </ul>

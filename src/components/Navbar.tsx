@@ -8,7 +8,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { clinic, cta, navbar, navLinks, routes } from "@/data/clinic";
 import { buttonPrimary, container } from "./ui";
 
-export default function Navbar() {
+export default function Navbar({ phone }: { phone: { display: string; href: string } }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => (href === routes.home ? pathname === href : pathname.startsWith(href));
@@ -108,9 +108,9 @@ export default function Navbar() {
             <Link href={routes.book} onClick={() => setOpen(false)} className={`${buttonPrimary} w-full`}>
               {cta.book}
             </Link>
-            <a href={clinic.phone.href} className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-medium text-muted">
+            <a href={phone.href} className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-medium text-muted">
               <Phone className="size-4" aria-hidden />
-              {clinic.phone.display}
+              {phone.display}
             </a>
           </li>
         </ul>

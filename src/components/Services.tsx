@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { routes, services, servicesSection } from "@/data/clinic";
+import { routes, servicesSection } from "@/data/clinic";
+import { getServices } from "@/lib/site-data";
 import PriceLeader from "./PriceLeader";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { cardHeading, container, sectionPadding, textLink } from "./ui";
 
-// Home page preview: only the featured services; the full list lives on /services.
-const featured = services.filter((s) => s.featured);
+export default async function Services() {
+  const services = await getServices();
+  // Home page preview: only the featured services; the full list lives on /services.
+  const featured = services.filter((s) => s.featured);
 
-export default function Services() {
   return (
     <section aria-labelledby="services-title" className={`bg-sand ${sectionPadding}`}>
       <div className={container}>

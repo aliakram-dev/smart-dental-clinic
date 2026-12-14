@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Star } from "lucide-react";
 import { clinic, footer, navLinks, routes } from "@/data/clinic";
+import { getContact } from "@/lib/site-data";
 import { container } from "./ui";
 
 const linkClass = "inline-flex min-h-11 min-w-11 items-center text-base text-ink/80 transition-colors hover:text-primary";
 
-export default function Footer() {
+export default async function Footer() {
+  const contact = await getContact();
   return (
     <footer className="border-t border-ink/10 bg-sand">
       <div className={container}>
@@ -50,16 +52,16 @@ export default function Footer() {
             <h2 className="text-sm font-semibold text-muted">{footer.contactTitle}</h2>
             <ul className="mt-3">
               <li>
-                <a href={clinic.phone.href} className={linkClass}>
-                  {clinic.phone.display}
+                <a href={contact.phone.href} className={linkClass}>
+                  {contact.phone.display}
                 </a>
               </li>
               <li>
-                <a href={clinic.email.href} className={`${linkClass} break-all`}>
-                  {clinic.email.display}
+                <a href={contact.email.href} className={`${linkClass} break-all`}>
+                  {contact.email.display}
                 </a>
               </li>
-              <li className="py-2 text-base text-ink/80">{clinic.address}</li>
+              <li className="py-2 text-base text-ink/80">{contact.address}</li>
               <li>
                 <a
                   href={clinic.reviewHref}
@@ -78,7 +80,7 @@ export default function Footer() {
           <div>
             <h2 className="text-sm font-semibold text-muted">{footer.hoursTitle}</h2>
             <dl className="mt-4 space-y-3 text-base">
-              {clinic.timings.map((t) => (
+              {contact.timings.map((t) => (
                 <div key={t.days}>
                   <dt className="text-ink/80">{t.days}</dt>
                   <dd className="font-semibold text-ink tabular-nums">{t.hours}</dd>

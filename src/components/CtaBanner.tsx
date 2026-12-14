@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Phone } from "lucide-react";
-import { clinic, cta, ctaBanner, routes } from "@/data/clinic";
+import { cta, ctaBanner, routes } from "@/data/clinic";
+import { getContact } from "@/lib/site-data";
 import Reveal from "./Reveal";
 import { Eyebrow } from "./SectionHeading";
 import { buttonPrimary, buttonSecondary, container, sectionHeading, sectionPadding } from "./ui";
 
 /** Sand card with the booking call to action; a lounge photo fills the right half on desktop. */
-export default function CtaBanner() {
+export default async function CtaBanner() {
+  const contact = await getContact();
   return (
     <section aria-labelledby="cta-title" className={sectionPadding}>
       <Reveal className={container}>
@@ -23,7 +25,7 @@ export default function CtaBanner() {
                 <CalendarCheck className="size-5" aria-hidden />
                 {cta.book}
               </Link>
-              <a href={clinic.phone.href} className={buttonSecondary}>
+              <a href={contact.phone.href} className={buttonSecondary}>
                 <Phone className="size-5" aria-hidden />
                 {cta.call}
               </a>

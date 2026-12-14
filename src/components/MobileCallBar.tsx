@@ -1,5 +1,6 @@
 import { MessageCircle, MessagesSquare, Phone } from "lucide-react";
-import { chatbot, clinic, cta, mobileBar } from "@/data/clinic";
+import { chatbot, cta, mobileBar } from "@/data/clinic";
+import { getContact } from "@/lib/site-data";
 import OpenChatButton from "./OpenChatButton";
 
 const barButton =
@@ -9,7 +10,8 @@ const barButton =
  * Sticky bottom bar, mobile only (hidden from md: up): Call, WhatsApp and Chat in one slim row.
  * The chat lives here on phones instead of a floating button, so nothing covers the content.
  */
-export default function MobileCallBar() {
+export default async function MobileCallBar() {
+  const contact = await getContact();
   return (
     <>
       {/* Spacer so the fixed bar never hides the bottom of the footer. */}
@@ -20,12 +22,12 @@ export default function MobileCallBar() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-ivory/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
       >
         <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
-          <a href={clinic.phone.href} className={`${barButton} bg-ink text-ivory active:bg-primary`}>
+          <a href={contact.phone.href} className={`${barButton} bg-ink text-ivory active:bg-primary`}>
             <Phone className="size-5" aria-hidden />
             {cta.call}
           </a>
           <a
-            href={clinic.whatsapp.href}
+            href={contact.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
             className={`${barButton} border border-ink/20 text-ink active:bg-ink/5`}

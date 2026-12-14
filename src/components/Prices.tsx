@@ -5,7 +5,8 @@ import { Banknote, CalendarCheck, CreditCard, Landmark, Smartphone } from "lucid
 
 // Icon for each payment method key in clinic data.
 const paymentIcons = { cash: Banknote, card: CreditCard, wallet: Smartphone, bank: Landmark } as const;
-import { cta, pricesSection, routes, services } from "@/data/clinic";
+import { cta, pricesSection, routes } from "@/data/clinic";
+import { getServices } from "@/lib/site-data";
 import PriceLeader from "./PriceLeader";
 import Reveal from "./Reveal";
 import { buttonPrimary, card, container, sectionPadding } from "./ui";
@@ -14,7 +15,8 @@ import { buttonPrimary, card, container, sectionPadding } from "./ui";
  * Price list styled like a printed clinic price card:
  * serif treatment name, dotted leader, price. A <dl> keeps each name paired with its price for screen readers.
  */
-export default function Prices() {
+export default async function Prices() {
+  const services = await getServices();
   return (
     <section aria-label={pricesSection.tableCaption} className={sectionPadding}>
       <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-16`}>

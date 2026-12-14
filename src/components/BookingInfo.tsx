@@ -1,9 +1,11 @@
 import { Clock, MessageCircle, Phone } from "lucide-react";
-import { bookingForm, clinic, cta } from "@/data/clinic";
+import { bookingForm, cta } from "@/data/clinic";
+import { getContact } from "@/lib/site-data";
 import { buttonOnDark, buttonOutlineOnDark } from "./ui";
 
 /** Side panel on the Book page: next steps, hours and direct contact options, on a dark ink card. */
-export default function BookingInfo() {
+export default async function BookingInfo() {
+  const contact = await getContact();
   const { aside } = bookingForm;
   return (
     <aside className="on-dark rounded-3xl bg-ink p-6 text-ivory md:p-8 lg:sticky lg:top-28">
@@ -25,7 +27,7 @@ export default function BookingInfo() {
           {aside.hoursTitle}
         </h2>
         <dl className="mt-3 space-y-2">
-          {clinic.timings.map((t) => (
+          {contact.timings.map((t) => (
             <div key={t.days} className="flex flex-wrap justify-between gap-x-4 text-base">
               <dt className="text-ivory/75">{t.days}</dt>
               <dd className="font-semibold tabular-nums">{t.hours}</dd>
@@ -37,11 +39,11 @@ export default function BookingInfo() {
       <div className="mt-8 border-t border-ivory/15 pt-6">
         <h2 className="font-serif text-xl">{aside.preferCall}</h2>
         <div className="mt-4 flex flex-col gap-3">
-          <a href={clinic.phone.href} className={buttonOnDark}>
+          <a href={contact.phone.href} className={buttonOnDark}>
             <Phone className="size-5" aria-hidden />
             {cta.call}
           </a>
-          <a href={clinic.whatsapp.href} target="_blank" rel="noopener noreferrer" className={buttonOutlineOnDark}>
+          <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className={buttonOutlineOnDark}>
             <MessageCircle className="size-5" aria-hidden />
             {cta.whatsapp}
           </a>

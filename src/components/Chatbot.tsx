@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { MessageCircle, Send, X } from "lucide-react";
+import { createChatLead } from "@/app/actions/lead";
 import { chatbot, clinic } from "@/data/clinic";
+import { findPhoneInText, formatPhone } from "@/lib/phone";
 import { OPEN_CHAT_EVENT } from "./chatEvents";
 
 type Message = { id: number; from: "bot" | "user"; text: string };
@@ -11,9 +13,10 @@ type Message = { id: number; from: "bot" | "user"; text: string };
 const REPLY_DELAY_MS = 1000;
 
 /**
- * UI-only chatbot: floating button + popup.
+ * Chatbot: floating button + popup.
  * Mobile: full screen above the sticky call bar. Desktop: 380px popup bottom-right.
- * Every user message gets the same fake reply after 1 second (no backend yet).
+ * Replies are still canned (no AI yet). After the first reply it asks for a phone number;
+ * a message that contains one is saved to Supabase as a lead through a Server Action.
  */
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -22,6 +25,8 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "bot", text: chatbot.greeting }]);
 
   const nextId = useRef(1);
+  const askedPhone = useRef(false); // ask for a number only once per visit
+  const leadSaved = useRef(false); // save at most one lead per visit
   const timers = useRef<number[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -61,15 +66,45 @@ export default function Chatbot() {
   // Clear pending fake replies if the component unmounts.
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  const addBot = (text: string) => setMessages((m) => [...m, { id: nextId.current++, from: "bot", text }]);
+
   function send(e: FormEvent) {
     e.preventDefault();
     const text = input.trim();
     if (!text) return;
+    const userTexts = [...messages.filter((m) => m.from === "user").map((m) => m.text), text];
     setMessages((m) => [...m, { id: nextId.current++, from: "user", text }]);
     setInput("");
     setTyping(true);
+
+    // A phone number in the message: save it as a lead, with the chat so far as context.
+    const phone = leadSaved.current ? null : findPhoneInText(text);
+    if (phone) {
+      leadSaved.current = true;
+      const started = Date.now();
+      createChatLead({ phone, message: userTexts.join("\n") })
+        .then((r) => (r.ok ? chatbot.leadSaved(formatPhone(phone)) : r.error))
+        .catch(() => {
+          leadSaved.current = false; // network failure: let them try again
+          return chatbot.leadError;
+        })
+        .then((reply) => {
+          // Keep the same short "typing" pause as other replies.
+          const t = window.setTimeout(() => {
+            addBot(reply);
+            setTyping(false);
+          }, Math.max(0, REPLY_DELAY_MS - (Date.now() - started)));
+          timers.current.push(t);
+        });
+      return;
+    }
+
     const t = window.setTimeout(() => {
-      setMessages((m) => [...m, { id: nextId.current++, from: "bot", text: chatbot.autoReply }]);
+      addBot(chatbot.autoReply);
+      if (!askedPhone.current && !leadSaved.current) {
+        askedPhone.current = true;
+        addBot(chatbot.askPhone);
+      }
       setTyping(false);
     }, REPLY_DELAY_MS);
     timers.current.push(t);

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { faqSection, routes } from "@/data/clinic";
+import { getFaqs } from "@/lib/site-data";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { container, sectionPadding, textLink } from "./ui";
@@ -30,7 +31,8 @@ export function FaqList({ items }: { items: readonly Item[] }) {
 }
 
 /** Home page preview: the first few questions and a link to the full FAQ page. */
-export default function FaqPreview() {
+export default async function FaqPreview() {
+  const faqs = await getFaqs();
   return (
     <section aria-labelledby="faq-title" className={sectionPadding}>
       <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
@@ -48,7 +50,7 @@ export default function FaqPreview() {
         </Reveal>
 
         <Reveal className="lg:col-span-8">
-          <FaqList items={faqSection.items.slice(0, faqSection.previewCount)} />
+          <FaqList items={faqs.slice(0, faqSection.previewCount)} />
           {/* Below lg the link sits under the list, where the reader finishes. */}
           <Link href={routes.faq} className={`${textLink} mt-6 lg:hidden`}>
             {faqSection.viewAll}
