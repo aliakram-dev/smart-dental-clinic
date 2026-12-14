@@ -40,15 +40,19 @@ export default async function ServiceDetails() {
                 </p>
                 <p className="mt-5 text-base text-muted md:text-lg">{details}</p>
 
-                <h3 className="mt-6 text-sm font-semibold text-ink">{servicesSection.expectTitle}</h3>
-                <ul className="mt-3 space-y-2">
-                  {expect.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-base text-ink">
-                      <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                {expect.length > 0 && (
+                  <>
+                    <h3 className="mt-6 text-sm font-semibold text-ink">{servicesSection.expectTitle}</h3>
+                    <ul className="mt-3 space-y-2">
+                      {expect.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-base text-ink">
+                          <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
 
                 <Link
                   href={`${routes.book}?service=${slug}`}

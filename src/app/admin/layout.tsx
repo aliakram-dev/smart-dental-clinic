@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { signOut } from "@/app/actions/admin";
+import AdminNav from "@/components/admin/AdminNav";
 import { container } from "@/components/ui";
 import { clinic } from "@/data/clinic";
 import { getStaff } from "@/lib/staff";
@@ -19,7 +20,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
     <div className="min-h-dvh bg-ivory">
       <header className="border-b border-ink/10 bg-white">
         <div className={`${container} flex min-h-16 items-center justify-between gap-4`}>
-          <Link href="/admin" className="flex items-center gap-3 rounded-lg">
+          <Link href="/admin" className="flex min-h-11 items-center gap-3 rounded-lg">
             <Image src={clinic.logo.icon.src} width={36} height={36} alt="" className="size-9" />
             <span className="font-serif text-xl text-ink">Staff</span>
           </Link>
@@ -38,6 +39,11 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
             </div>
           )}
         </div>
+        {staff && (
+          <div className={container}>
+            <AdminNav />
+          </div>
+        )}
       </header>
       <main id="main" className={`${container} py-8 md:py-12`}>
         {children}

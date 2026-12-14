@@ -31,7 +31,8 @@ const has = (text: string, pattern: RegExp) => pattern.test(text);
 
 function findService(text: string, services: SiteService[]): SiteService | undefined {
   for (const s of services) {
-    const list = [...(SERVICE_WORDS[s.slug] ?? []), s.name.toLowerCase()];
+    // Built-in synonyms, plus the name and web name, so services added in /admin are found too.
+    const list = [...(SERVICE_WORDS[s.slug] ?? []), normalise(s.name), s.slug.replace(/-/g, " ")].filter((w) => w.length > 2);
     if (list.some((w) => text.includes(w))) return s;
   }
   return undefined;

@@ -7,10 +7,9 @@ import { getSupabaseServer } from "./supabase-server";
 /**
  * Site content read from Supabase.
  *
- * The database is the source of truth for what staff edit in the dashboard: names, prices,
- * descriptions, doctors, FAQs, contact details, hours and the emergency text, plus which items
- * are active and their order. Longer page copy that has no column yet (service details, doctor
- * bios, image sizes and alt text) still comes from clinic.ts, matched by slug.
+ * The database is the source of truth for everything staff edit in /admin or the Supabase dashboard:
+ * services (text, lists, prices, photos), doctors, FAQs, contact details, hours and the emergency text,
+ * plus which items are active and their order. clinic.ts only fills gaps (an empty column), matched by slug.
  *
  * If the database can't be reached, each getter logs the error and falls back to clinic.ts,
  * so the site keeps working.
@@ -60,6 +59,9 @@ export function formatPrice(min: number, max: number | null): string {
   return `PKR ${n(min)} – ${n(max)}`;
 }
 
+// jsonb list columns: keep only strings, so a hand-edited row can't break a page.
+const stringList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+
 function logFallback(what: string, error: unknown) {
   const message = error instanceof Error ? error.message : String(error);
   console.error(`[site-data] Could not load ${what} from Supabase, using clinic.ts instead: ${message}`);
@@ -70,7 +72,7 @@ export const getServices = cache(async (): Promise<SiteService[]> => {
   try {
     const { data, error } = await getSupabaseServer()
       .from("services")
-      .select("slug, name, description, price_min, price_max, image_url")
+      .select("slug, name, description, details, expect, featured, price_min, price_max, image_url, image_width, image_height, image_alt")
       .eq("is_active", true)
       .order("sort_order");
     if (error) throw error;
@@ -82,16 +84,13 @@ export const getServices = cache(async (): Promise<SiteService[]> => {
         name: row.name,
         description: row.description,
         price: formatPrice(row.price_min, row.price_max),
-        // Page copy and image details come from clinic.ts; a service added only in the dashboard gets simple defaults.
-        details: local?.details ?? row.description,
-        expect: local?.expect ?? [],
-        featured: local?.featured ?? false,
-        image: {
-          src: row.image_url ?? local?.image.src ?? "/assets/clinic-room.jpg",
-          width: local?.image.width ?? 1600,
-          height: local?.image.height ?? 1067,
-          alt: local?.image.alt ?? row.name,
-        },
+        details: row.details || local?.details || row.description,
+        expect: stringList(row.expect),
+        featured: row.featured,
+        // Without a photo of its own a service uses a general clinic photo.
+        image: row.image_url
+          ? { src: row.image_url, width: row.image_width ?? 1600, height: row.image_height ?? 1067, alt: row.image_alt || row.name }
+          : { src: "/assets/clinic-room.jpg", width: 1600, height: 1067, alt: "Treatment room at Smile Care Dental" },
       };
     });
   } catch (error) {
@@ -107,7 +106,7 @@ export const getDoctors = cache(async (): Promise<SiteDoctor[]> => {
   try {
     const { data, error } = await getSupabaseServer()
       .from("doctors")
-      .select("slug, name, qualification, specialty, pmdc_number, photo_url")
+      .select("slug, name, qualification, specialty, pmdc_number, focus, bio, treats, photo_url, photo_width, photo_height, photo_alt")
       .eq("is_active", true)
       .order("sort_order");
     if (error) throw error;
@@ -120,15 +119,12 @@ export const getDoctors = cache(async (): Promise<SiteDoctor[]> => {
         credentials: row.qualification,
         role: row.specialty,
         pmdc: row.pmdc_number,
-        focus: local?.focus ?? row.specialty,
-        bio: local?.bio ?? "",
-        treats: local?.treats ?? [],
-        image: {
-          src: row.photo_url ?? local?.image.src ?? "/assets/clinic-team.jpg",
-          width: local?.image.width ?? 4000,
-          height: local?.image.height ?? 6000,
-          alt: local?.image.alt ?? `Portrait of ${row.name}`,
-        },
+        focus: row.focus || local?.focus || row.specialty,
+        bio: row.bio || local?.bio || "",
+        treats: stringList(row.treats),
+        image: row.photo_url
+          ? { src: row.photo_url, width: row.photo_width ?? 4000, height: row.photo_height ?? 6000, alt: row.photo_alt || `Portrait of ${row.name}` }
+          : { src: "/assets/clinic-team.jpg", width: 1600, height: 1067, alt: "The Smile Care Dental team" },
       };
     });
   } catch (error) {

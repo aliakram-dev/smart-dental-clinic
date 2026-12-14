@@ -19,6 +19,7 @@ A website for a fictional dental clinic in Lahore, built as a portfolio project.
 - **Chat assistant** that answers questions about prices, treatments, opening hours, location, dentists and emergencies from the clinic's own data (rule-based, no AI and no running cost). When it can't answer, it offers a call-back, and a phone number typed in the chat is saved as a lead.
 - **Email alerts:** the front desk gets an email for every booking and call-back request, sent through [Resend](https://resend.com).
 - **Staff admin (`/admin`):** staff sign in with Supabase Auth and see bookings and call-backs by status, with one-click Confirm, Cancel, Mark visited and Call / WhatsApp buttons.
+- **Content manager:** staff add and edit treatments (prices, "What to expect", photo) and dentists (bio, PMDC number, photo), hide either without losing past bookings, and add or remove staff logins. Changes show on the site straight away.
 - **Content from the database:** services, prices, doctors, FAQs, contact details, opening hours and the emergency text. Pages refresh at most once a minute, and fall back to built-in content if the database is unreachable.
 - **Phone first:** a sticky Call / WhatsApp bar on phones, tap-to-call links and layouts checked from 320 px to 1440 px wide.
 - **Accessible:** keyboard-friendly menus and forms, visible focus, error messages linked to their fields and screen reader labels.
@@ -104,6 +105,18 @@ You need Node.js 20.9 or newer and a free [Supabase](https://supabase.com) proje
 
 Without the database the site still runs, using the built-in content from `src/data/clinic.ts`. Bookings can't be saved in that case.
 
+## Managing the site
+
+Everything below is done in the admin, no code or database access needed.
+
+| Task | Where | Notes |
+|---|---|---|
+| Add or edit a treatment | **Services** | Fixed price, range or "From" price. Photos are shrunk in the browser (max 2000 px, WebP) and stored in the `clinic-images` bucket |
+| Stop offering a treatment | **Services → Hide** | It leaves the site, booking form and chat; old bookings keep its name |
+| Add or edit a dentist | **Doctors** | Shows on the Home and Doctors pages and in the booking form |
+| Add a staff member | **Staff** | Creates their login with a password you choose (8+ characters) and gives them access |
+| Remove a staff member | **Staff → Remove** | Deletes their login. You can't remove yourself, so there is always someone left |
+
 ## Deploy to Vercel
 
 1. Push the repository to GitHub and import it at [vercel.com/new](https://vercel.com/new).
@@ -115,7 +128,7 @@ Without the database the site still runs, using the built-in content from `src/d
 ```
 src/
   app/(site)/     Public pages, sharing the navbar, footer and chat
-  app/admin/      Staff login and request dashboard
+  app/admin/      Staff login, requests, services, doctors and staff pages
   app/actions/    Server Actions: booking, chat, call-backs, admin
   proxy.ts        Keeps staff sessions fresh on /admin
   components/     Page sections and shared UI

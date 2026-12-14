@@ -46,17 +46,21 @@ export default async function DoctorProfiles() {
                     <span className="tabular-nums">{doctorsSection.pmdcLabel(doctor.pmdc)}</span>
                   </p>
                 )}
-                <p className="mt-6 text-base text-ink/85 md:text-lg">{doctor.bio}</p>
+                {doctor.bio && <p className="mt-6 text-base text-ink/85 md:text-lg">{doctor.bio}</p>}
 
-                <h3 className="mt-8 text-sm font-semibold text-ink">{doctorsSection.treatsTitle}</h3>
-                <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
-                  {doctor.treats.map((t) => (
-                    <li key={t} className="flex min-h-12 items-center gap-3 text-base text-ink">
-                      <Check className="size-4 shrink-0 text-primary" aria-hidden />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                {doctor.treats.length > 0 && (
+                  <>
+                    <h3 className="mt-8 text-sm font-semibold text-ink">{doctorsSection.treatsTitle}</h3>
+                    <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+                      {doctor.treats.map((t) => (
+                        <li key={t} className="flex min-h-12 items-center gap-3 text-base text-ink">
+                          <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
 
                 <Link href={`${routes.book}?doctor=${doctor.slug}`} className={`${buttonPrimary} mt-8 w-full sm:w-auto`}>
                   <CalendarCheck className="size-5" aria-hidden />

@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   images: {
     // Serve modern formats; the source photos are large Pexels JPGs.
     formats: ["image/avif", "image/webp"],
+    // Photos staff upload in /admin live in the public "clinic-images" bucket of Supabase Storage.
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/clinic-images/**" }],
+  },
+  experimental: {
+    serverActions: {
+      // Photo uploads in /admin: the bucket allows 5 MB, plus room for the form's own data.
+      bodySizeLimit: "6mb",
+    },
   },
 };
 
