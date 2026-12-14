@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Star } from "lucide-react";
 import { clinic, footer, navLinks, routes } from "@/data/clinic";
 import { container } from "./ui";
 
@@ -59,6 +60,18 @@ export default function Footer() {
                 </a>
               </li>
               <li className="py-2 text-base text-ink/80">{clinic.address}</li>
+              <li>
+                <a
+                  href={clinic.reviewHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${linkClass} gap-2 font-semibold text-primary`}
+                >
+                  <Star className="size-4 fill-accent text-accent" aria-hidden />
+                  {footer.reviewLabel}
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              </li>
             </ul>
           </div>
 

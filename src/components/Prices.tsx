@@ -1,7 +1,10 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
+import { Banknote, CalendarCheck, CreditCard, Landmark, Smartphone } from "lucide-react";
+
+// Icon for each payment method key in clinic data.
+const paymentIcons = { cash: Banknote, card: CreditCard, wallet: Smartphone, bank: Landmark } as const;
 import { cta, pricesSection, routes, services } from "@/data/clinic";
 import PriceLeader from "./PriceLeader";
 import Reveal from "./Reveal";
@@ -43,6 +46,29 @@ export default function Prices() {
           </div>
 
           <p className="mt-5 text-sm text-muted">{pricesSection.note}</p>
+
+          {/* Payment info: methods in a two-column list, then instalments and the demo label. */}
+          <div className="mt-10 border-t border-ink/10 pt-8">
+            <h2 className="font-serif text-2xl text-ink md:text-3xl">{pricesSection.payment.title}</h2>
+            <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              {pricesSection.payment.methods.map(({ icon, label, detail }) => {
+                const Icon = paymentIcons[icon];
+                return (
+                  <li key={label} className="flex items-start gap-4">
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-sand text-primary">
+                      <Icon className="size-5" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block font-semibold text-ink">{label}</span>
+                      <span className="block text-sm text-muted">{detail}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-6 text-base text-ink/85">{pricesSection.payment.instalments}</p>
+            <p className="mt-2 text-sm text-muted">{pricesSection.payment.demoNote}</p>
+          </div>
 
           <Link href={routes.book} className={`${buttonPrimary} mt-6 w-full sm:w-auto`}>
             <CalendarCheck className="size-5" aria-hidden />

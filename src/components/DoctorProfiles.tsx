@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, Check, GraduationCap } from "lucide-react";
+import { BadgeCheck, CalendarCheck, Check, GraduationCap } from "lucide-react";
 import { doctorsSection, routes } from "@/data/clinic";
 import Reveal from "./Reveal";
 import { Eyebrow } from "./SectionHeading";
@@ -37,6 +37,10 @@ export default function DoctorProfiles() {
                 <p className="mt-3 flex items-center gap-2 text-base font-medium text-muted">
                   <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
                   {doctor.credentials}
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-base text-muted">
+                  <BadgeCheck className="size-5 shrink-0 text-primary" aria-hidden />
+                  <span className="tabular-nums">{doctorsSection.pmdcLabel(doctor.pmdc)}</span>
                 </p>
                 <p className="mt-6 text-base text-ink/85 md:text-lg">{doctor.bio}</p>
 

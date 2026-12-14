@@ -139,12 +139,12 @@ export default function BookingForm() {
             href={clinic.whatsapp.withMessage(bookingForm.whatsappMessage(summary))}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${buttonPrimary} w-full sm:w-auto`}
+            className={`${buttonSecondary} w-full sm:w-auto`}
           >
             <MessageCircle className="size-5" aria-hidden />
             {bookingForm.success.whatsapp}
           </a>
-          <button type="button" onClick={reset} className={`${buttonSecondary} w-full sm:w-auto`}>
+          <button type="button" onClick={reset} className={`${buttonSecondary} w-full border-transparent sm:w-auto`}>
             <RotateCcw className="size-5" aria-hidden />
             {bookingForm.success.again}
           </button>

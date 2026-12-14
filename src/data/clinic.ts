@@ -11,6 +11,10 @@ export const clinic = {
   shortName: "Smile Care Dental",
   tagline: "Healthy smiles, gentle care.",
   address: "Gulberg III, Lahore, Pakistan",
+  // Demo domain, used for SEO (sitemap, robots, canonical links, schema).
+  siteUrl: "https://smilecaredental.demo",
+  // Demo "Review us on Google" link: a Maps search, since the clinic is fictional.
+  reviewHref: "https://www.google.com/maps/search/?api=1&query=Smile+Care+Dental+Clinic+Gulberg+III+Lahore",
   phone: {
     display: "+92 300 0000000",
     href: `tel:+${phoneDigits}`,
@@ -299,12 +303,15 @@ export const doctorsSection = {
     alt: "Smile Care Dental team treating a patient in a modern treatment room",
   },
   treatsTitle: "Treats",
+  // Pakistan Medical & Dental Council registration; numbers are demo values.
+  pmdcLabel: (no: string) => `PMDC reg. no. ${no} (demo)`,
   bookWith: (name: string) => `Book with ${name}`,
   doctors: [
     {
       slug: "ayesha-khan",
       name: "Dr. Ayesha Khan",
       credentials: "BDS, FCPS (Orthodontics)",
+      pmdc: "12345-D",
       role: "Orthodontist",
       focus: "Braces & aligners",
       bio: "Dr. Ayesha Khan is our orthodontist. She plans and manages braces and aligner treatment, and takes time at every visit to show you how your teeth are moving and what comes next.",
@@ -320,6 +327,7 @@ export const doctorsSection = {
       slug: "hamza-raza",
       name: "Dr. Hamza Raza",
       credentials: "BDS",
+      pmdc: "67890-D",
       role: "General Dentist",
       focus: "Fillings, root canals & checkups",
       bio: "Dr. Hamza Raza is our general dentist. He looks after everyday dental care, from routine checkups to fillings and root canal treatment, with a calm, gentle approach for nervous patients.",
@@ -340,6 +348,17 @@ export const pricesSection = {
   serviceHeader: "Treatment",
   priceHeader: "Price",
   note: "Final cost depends on your treatment plan, which we confirm after your checkup.",
+  payment: {
+    title: "Ways to pay",
+    methods: [
+      { icon: "cash", label: "Cash", detail: "PKR only" },
+      { icon: "card", label: "Debit and credit cards", detail: "Visa and Mastercard" },
+      { icon: "wallet", label: "JazzCash and Easypaisa", detail: "Pay from your phone at the front desk" },
+      { icon: "bank", label: "Bank transfer", detail: "Details shared on WhatsApp" },
+    ],
+    instalments: "Braces can be paid in monthly instalments, agreed with your dentist before treatment starts.",
+    demoNote: "Demo payment details for this sample website.",
+  },
   image: {
     src: "/assets/treatment-closeup.jpg",
     width: 6000,
@@ -394,8 +413,62 @@ export const locationSection = {
   },
 } as const;
 
+// ---------- Emergency banner ----------
+export const emergency = {
+  eyebrow: "Dental emergency",
+  title: "Severe toothache or a broken tooth?",
+  text: "Call us straight away. During opening hours we keep time free to see emergencies the same day.",
+  signsLabel: "Call us for",
+  signs: ["Severe or sudden toothache", "A broken or knocked-out tooth", "Swelling in the face or gums", "Bleeding that will not stop"],
+  callLabel: "Call",
+  image: {
+    src: "/assets/emergency-toothache.jpg",
+    width: 1600,
+    height: 2400,
+    alt: "Woman holding her cheek with a toothache in a dental clinic",
+  },
+} as const;
+
+// ---------- FAQ ----------
+export const faqSection = {
+  eyebrow: "FAQ",
+  title: "Questions patients ask",
+  subtitle: "Short answers to what people ask us most. Anything else, just ask on WhatsApp.",
+  items: [
+    {
+      q: "Do I need to book an appointment?",
+      a: "Booking ahead is best. Send a request with the booking form or on WhatsApp and we will confirm your time slot.",
+    },
+    {
+      q: "What are your opening hours?",
+      a: "Monday to Saturday, 10:00 AM to 9:00 PM. The clinic is closed on Sundays.",
+    },
+    {
+      q: "How much does a checkup cost?",
+      a: "A dental checkup and consultation costs PKR 1,500. Your dentist explains any treatment you need and its price before anything starts.",
+    },
+    {
+      q: "Which payment methods do you accept?",
+      a: "Cash, debit and credit cards, JazzCash, Easypaisa and bank transfer. Braces can be paid in monthly instalments. (Demo payment details.)",
+    },
+    {
+      q: "Is root canal treatment painful?",
+      a: "It is done under local anaesthetic, so most patients feel pressure rather than pain. Tell your dentist if you feel nervous and they will take it slowly.",
+    },
+    {
+      q: "What should I do in a dental emergency?",
+      a: "Call the clinic right away. During opening hours we keep time free to see emergencies the same day.",
+    },
+    {
+      q: "Where is the clinic?",
+      a: "We are in Gulberg III, Lahore. The Contact page has the map and a link for directions.",
+    },
+  ],
+} as const;
+
 // ---------- 9. Footer ----------
 export const footer = {
+  reviewLabel: "Review us on Google",
   linksTitle: "Quick links",
   contactTitle: "Contact",
   hoursTitle: "Hours",
@@ -464,10 +537,10 @@ export const bookingForm = {
   submit: "Request appointment",
   submitting: "Sending request…",
   success: {
-    title: "Request ready",
-    text: "This is a demo, so nothing has been sent yet. Tap the button below to send your request to the clinic on WhatsApp.",
+    title: "Request sent",
+    text: "Thank you. We will confirm your time slot on WhatsApp during opening hours. (Demo: nothing was actually sent.)",
     summaryTitle: "Your request",
-    whatsapp: "Send on WhatsApp",
+    whatsapp: "Also send on WhatsApp",
     again: "Make another request",
   },
   // Message pre-filled into WhatsApp from the form values.

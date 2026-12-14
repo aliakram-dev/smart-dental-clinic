@@ -43,6 +43,7 @@ export default function Doctors() {
                   <p className="mt-4 text-sm font-semibold text-primary">{doctor.role}</p>
                   <h3 className="mt-1 font-serif text-xl leading-tight text-ink md:text-3xl">{doctor.name}</h3>
                   <p className="mt-1 text-sm text-muted md:text-base">{doctor.credentials}</p>
+                  <p className="mt-1 text-sm text-muted tabular-nums">{doctorsSection.pmdcLabel(doctor.pmdc)}</p>
                   <p className="mt-3 hidden text-base text-ink/80 md:block">{doctor.focus}</p>
                 </Link>
               </li>
