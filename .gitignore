@@ -9,3 +9,7 @@ npm-debug.log*
 
 # Original downloads; the site uses the renamed copies in public/assets
 /Assets/
+
+# Environment files hold secret keys; never commit them (the example file has no values)
+.env*
+!.env.example
