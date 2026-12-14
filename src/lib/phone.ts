@@ -3,11 +3,15 @@
 /**
  * Normalises what visitors type ("0300 1234567", "+92-300-1234567") to the stored format.
  * Pakistani mobiles become +92XXXXXXXXXX; anything else keeps its digits (and a leading + if given).
- * Returns null when the result isn't 10–15 digits, matching the database CHECK.
+ * Returns null when the result isn't 10–15 digits (matching the database CHECK), or for a local
+ * mobile number (03…) that isn't exactly 11 digits.
  */
 export function normalizePhone(input: string): string | null {
   const trimmed = input.trim();
   const digits = trimmed.replace(/\D/g, "");
+  // A local number starting 03 is a Pakistani mobile and must have exactly 11 digits (03XX XXXXXXX);
+  // 10 digits means one is missing, and WhatsApp messages to it would never arrive.
+  if (/^03/.test(digits) && digits.length !== 11) return null;
   let result: string;
   if (/^03\d{9}$/.test(digits)) result = `+92${digits.slice(1)}`; // local mobile: 03XX XXXXXXX
   else if (/^923\d{9}$/.test(digits)) result = `+${digits}`; // 92 3XX XXXXXXX without +

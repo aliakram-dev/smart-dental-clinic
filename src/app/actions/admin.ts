@@ -44,8 +44,14 @@ export async function setBookingStatus(formData: FormData) {
   if (!UUID.test(id) || !(BOOKING_STATUSES as readonly string[]).includes(status)) return;
 
   const { error } = await getSupabaseServer().from("bookings").update({ status }).eq("id", id);
-  if (error) console.error("[admin] Could not update booking:", error.message);
+  if (error) {
+    console.error("[admin] Could not update booking:", error.message);
+    revalidatePath("/admin");
+    return;
+  }
   revalidatePath("/admin");
+  // Follow the booking to its new list and offer the ready-written WhatsApp message for it.
+  redirect(`/admin?tab=bookings&status=${status}${status === "pending" ? "" : `&notify=${id}`}`);
 }
 
 /** Changes a call-back lead's status. */

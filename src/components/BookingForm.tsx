@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, ChevronDown, Loader2, MessageCircle, RotateC
 import Link from "next/link";
 import { createBooking } from "@/app/actions/booking";
 import { bookingForm } from "@/data/clinic";
+import { normalizePhone } from "@/lib/phone";
 import { buttonPrimary, buttonSecondary, fieldBase } from "./ui";
 
 /**
@@ -35,8 +36,7 @@ function todayISO() {
 function validate(v: Values, minDate: string): Errors {
   const errors: Errors = {};
   if (v.name.trim().length < 2) errors.name = e.name;
-  const digits = v.phone.replace(/\D/g, "").length;
-  if (digits < 10 || digits > 15) errors.phone = e.phone;
+  if (!normalizePhone(v.phone)) errors.phone = e.phone;
   if (!v.service) errors.service = e.service;
   if (!v.date) errors.date = e.date;
   else if (minDate && v.date < minDate) errors.date = e.datePast;

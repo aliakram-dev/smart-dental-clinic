@@ -605,7 +605,7 @@ export const bookingForm = {
   timeSlots: ["Morning (10 AM – 1 PM)", "Afternoon (1 PM – 5 PM)", "Evening (5 PM – 9 PM)"],
   errors: {
     name: "Please enter your name.",
-    phone: "Please enter a valid phone number (at least 10 digits).",
+    phone: "Please enter a valid mobile number, like 0300 1234567 (11 digits).",
     service: "Please choose a treatment.",
     date: "Please choose a date.",
     datePast: "Please choose today or a later date.",
