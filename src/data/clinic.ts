@@ -11,8 +11,13 @@ export const clinic = {
   shortName: "Smile Care Dental",
   tagline: "Healthy smiles, gentle care.",
   address: "Gulberg III, Lahore, Pakistan",
-  // Demo domain, used for SEO (sitemap, robots, canonical links, schema).
-  siteUrl: "https://smilecaredental.demo",
+  // Public address, used for SEO (sitemap, robots, canonical links, schema). Read on the server only.
+  // SITE_URL wins; on Vercel the production address is filled in automatically; otherwise a placeholder.
+  siteUrl: (
+    process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+    "https://smilecaredental.demo"
+  ).replace(/\/$/, ""),
   // Demo "Review us on Google" link: a Maps search, since the clinic is fictional.
   reviewHref: "https://www.google.com/maps/search/?api=1&query=Smile+Care+Dental+Clinic+Gulberg+III+Lahore",
   phone: {
@@ -56,6 +61,7 @@ export const routes = {
   book: "/book",
   faq: "/faq",
   contact: "/contact",
+  privacy: "/privacy",
 } as const;
 
 // ---------- Navbar ----------
@@ -109,6 +115,13 @@ export const pages = {
     eyebrow: "Book appointment",
     heading: "Request your appointment",
     intro: "Fill in the form and we will confirm your time slot on WhatsApp. It takes less than a minute.",
+  },
+  privacy: {
+    title: "Privacy Policy",
+    description: "How Smile Care Dental uses the name and phone number you send through the booking form or chat, and how to have them deleted.",
+    eyebrow: "Privacy",
+    heading: "How we use your details",
+    intro: "We only ask for what we need to arrange your visit, and we never sell it or use it for marketing.",
   },
   faq: {
     title: "Frequently Asked Questions",
@@ -489,21 +502,67 @@ export const footer = {
   bookLabel: "Book appointment",
   copyright: `© ${new Date().getFullYear()} Smile Care Dental Clinic`,
   demoNote: "Demo project – fictional business.",
+  privacyLabel: "Privacy policy",
 } as const;
 
-// ---------- Chatbot (UI only) ----------
+// ---------- Privacy policy (/privacy) ----------
+export const privacy = {
+  updated: "Last updated 14 December 2026",
+  demoNote: "This is a demo website for a fictional clinic, but the policy describes what the site really does with the details you send.",
+  sections: [
+    {
+      title: "What we collect",
+      points: [
+        "Booking form: your name, phone number, the treatment and doctor you choose, your preferred date and time, and any notes.",
+        "Chat: your questions are answered automatically and are not stored. If you type a phone number, we save it together with the messages you sent so far, so our team can call you back.",
+        "To stop spam, we keep a scrambled code made from your internet address (never the address itself) for up to one day.",
+        "We don't use advertising or tracking cookies, and we don't run analytics on this site.",
+      ],
+    },
+    {
+      title: "Why we use it",
+      points: [
+        "Only to contact you about your appointment or call-back request, usually on WhatsApp or by phone.",
+        "We never sell your details, share them with advertisers or send you marketing messages.",
+      ],
+    },
+    {
+      title: "Where it is kept",
+      points: [
+        "Requests are stored in a secure database run by Supabase. Only clinic staff can see them, after signing in.",
+        "When a request arrives, the front desk gets an email alert with its details, sent through Resend.",
+      ],
+    },
+    {
+      title: "How long we keep it",
+      points: [
+        "Only as long as we need it to arrange your visit. You can ask us to delete your details at any time.",
+      ],
+    },
+    {
+      title: "Your choices",
+      points: [
+        "Call, WhatsApp or email us to see, correct or delete the details we hold about you. We will do it within 7 days.",
+      ],
+    },
+  ],
+} as const;
+
+// ---------- Chatbot (answers from the FAQs, prices and hours in the database) ----------
 export const chatbot = {
   title: "Smile Care Assistant",
   status: "Usually replies instantly",
   greeting: "Hi, how can we help today? Ask about treatments, prices or timings",
-  autoReply: "Thanks! Our AI assistant will be connected soon.",
+  error: "Sorry, I could not answer just now. Please try again, or call or WhatsApp us.",
+  tooMany: "You are sending messages very quickly. Please wait a few minutes, or call or WhatsApp us.",
+  fallbackEmpty: "Please type a question.",
   placeholder: "Type your message…",
   inputLabel: "Your message",
   sendLabel: "Send message",
   openLabel: "Open chat",
   closeLabel: "Close chat",
   typingLabel: "Assistant is typing",
-  // Lead capture: asked once, after the first reply. A message containing a phone number is saved as a lead.
+  // Lead capture: asked once, after the first question the bot can't answer. A message containing a phone number is saved as a lead.
   askPhone: "Would you like a call back? Type your phone number and our team will contact you during opening hours.",
   leadSaved: (phone: string) => `Thanks, we have saved ${phone}. Our team will call you during opening hours. (Demo clinic: nobody will actually call.)`,
   leadError: "Sorry, we could not save your number. Please call us or send a WhatsApp message instead.",
@@ -532,6 +591,7 @@ export const bookingForm = {
   formTitle: "Your details",
   requiredNote: "Fields marked * are required.",
   demoNote: "Demo website: your request is saved to the clinic's demo database, but this clinic is fictional, so nobody will contact you.",
+  privacyLink: "How we use your details",
   sendError: "Sorry, we could not send your request. Please try again, or call or WhatsApp the clinic.",
   fields: {
     name: { label: "Full name", placeholder: "e.g. Sara Ahmed", autoComplete: "name" },

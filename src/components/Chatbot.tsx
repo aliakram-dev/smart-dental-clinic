@@ -3,20 +3,21 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { MessageCircle, Send, X } from "lucide-react";
+import { askClinic } from "@/app/actions/chat";
 import { createChatLead } from "@/app/actions/lead";
 import { chatbot, clinic } from "@/data/clinic";
 import { findPhoneInText, formatPhone } from "@/lib/phone";
 import { OPEN_CHAT_EVENT } from "./chatEvents";
 
-type Message = { id: number; from: "bot" | "user"; text: string };
+type Message = { id: number; from: "bot" | "user"; text: string; link?: { href: string; label: string } };
 
 const REPLY_DELAY_MS = 1000;
 
 /**
  * Chatbot: floating button + popup.
  * Mobile: full screen above the sticky call bar. Desktop: 380px popup bottom-right.
- * Replies are still canned (no AI yet). After the first reply it asks for a phone number;
- * a message that contains one is saved to Supabase as a lead through a Server Action.
+ * Replies come from the clinic's FAQs, prices, doctors and hours (rule-based, no AI) through a Server Action.
+ * When it can't answer, it offers a call-back once; a message containing a phone number is saved as a lead.
  */
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -63,10 +64,11 @@ export default function Chatbot() {
     listRef.current?.lastElementChild?.scrollIntoView({ block: "end" });
   }, [messages, typing, open]);
 
-  // Clear pending fake replies if the component unmounts.
+  // Clear pending reply timers if the component unmounts.
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const addBot = (text: string) => setMessages((m) => [...m, { id: nextId.current++, from: "bot", text }]);
+  const addBot = (text: string, link?: Message["link"]) =>
+    setMessages((m) => [...m, { id: nextId.current++, from: "bot", text, link }]);
 
   function send(e: FormEvent) {
     e.preventDefault();
@@ -99,15 +101,22 @@ export default function Chatbot() {
       return;
     }
 
-    const t = window.setTimeout(() => {
-      addBot(chatbot.autoReply);
-      if (!askedPhone.current && !leadSaved.current) {
-        askedPhone.current = true;
-        addBot(chatbot.askPhone);
-      }
-      setTyping(false);
-    }, REPLY_DELAY_MS);
-    timers.current.push(t);
+    const started = Date.now();
+    askClinic(text)
+      .catch(() => ({ matched: true, text: chatbot.error, link: undefined }))
+      .then((answer) => {
+        // Keep a short "typing" pause so instant answers don't feel abrupt.
+        const t = window.setTimeout(() => {
+          addBot(answer.text, answer.link);
+          // Couldn't answer: offer a call-back, once per visit.
+          if (!answer.matched && !askedPhone.current && !leadSaved.current) {
+            askedPhone.current = true;
+            addBot(chatbot.askPhone);
+          }
+          setTyping(false);
+        }, Math.max(0, REPLY_DELAY_MS - (Date.now() - started)));
+        timers.current.push(t);
+      });
   }
 
   return (
@@ -175,6 +184,15 @@ export default function Chatbot() {
                 }`}
               >
                 {m.text}
+                {m.link && (
+                  <a
+                    href={m.link.href}
+                    {...(m.link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="mt-2 flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-ink"
+                  >
+                    {m.link.label}
+                  </a>
+                )}
               </li>
             ))}
             {typing && (

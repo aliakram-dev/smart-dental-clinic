@@ -1,7 +1,9 @@
 "use server";
 
 import { bookingForm } from "@/data/clinic";
-import { normalizePhone } from "@/lib/phone";
+import { sendAlert } from "@/lib/notify";
+import { formatPhone, normalizePhone } from "@/lib/phone";
+import { isAllowed } from "@/lib/rate-limit";
 import { getSupabaseServer } from "@/lib/supabase-server";
 
 export type BookingInput = {
@@ -16,6 +18,8 @@ export type BookingInput = {
 };
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
+
+const TOO_MANY = "You have sent several requests already. Please wait an hour, or call or WhatsApp the clinic.";
 
 const fail = (): ActionResult => ({ ok: false, error: bookingForm.sendError });
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -49,23 +53,26 @@ export async function createBooking(input: BookingInput): Promise<ActionResult> 
     (bookingForm.timeSlots as readonly string[]).includes(time) &&
     notes.length <= 500;
   if (!valid) return fail();
+  if (!(await isAllowed("booking"))) return { ok: false, error: TOO_MANY };
 
   try {
     const db = getSupabaseServer();
 
     // The form sends slugs; the table stores ids. Only active services and doctors can be booked.
     const { data: service, error: serviceError } = await db
-      .from("services").select("id").eq("slug", serviceSlug).eq("is_active", true).maybeSingle();
+      .from("services").select("id, name").eq("slug", serviceSlug).eq("is_active", true).maybeSingle();
     if (serviceError) throw serviceError;
     if (!service) return fail();
 
     let doctorId: string | null = null;
+    let doctorName = "No preference";
     if (doctorSlug) {
       const { data: doctor, error: doctorError } = await db
-        .from("doctors").select("id").eq("slug", doctorSlug).eq("is_active", true).maybeSingle();
+        .from("doctors").select("id, name").eq("slug", doctorSlug).eq("is_active", true).maybeSingle();
       if (doctorError) throw doctorError;
       if (!doctor) return fail();
       doctorId = doctor.id;
+      doctorName = doctor.name;
     }
 
     const { error } = await db.from("bookings").insert({
@@ -78,6 +85,16 @@ export async function createBooking(input: BookingInput): Promise<ActionResult> 
       notes: notes || null,
     });
     if (error) throw error;
+
+    await sendAlert(`New booking request: ${name}, ${date}`, [
+      ["Name", name],
+      ["Phone", formatPhone(phone)],
+      ["Treatment", service.name],
+      ["Doctor", doctorName],
+      ["Date", date],
+      ["Time", time],
+      ...(notes ? ([["Notes", notes]] as [string, string][]) : []),
+    ]);
     return { ok: true };
   } catch (error) {
     console.error("[createBooking] Could not save booking:", error instanceof Error ? error.message : error);

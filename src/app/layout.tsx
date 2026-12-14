@@ -1,13 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
-import Chatbot from "@/components/Chatbot";
-import ClinicSchema from "@/components/ClinicSchema";
-import Footer from "@/components/Footer";
-import MobileCallBar from "@/components/MobileCallBar";
-import Navbar from "@/components/Navbar";
 import { clinic, pages } from "@/data/clinic";
 import { ogBase } from "@/data/seo";
-import { getContact } from "@/lib/site-data";
 import "./globals.css";
 
 // Body and interface text.
@@ -36,20 +30,12 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-/** Shared shell for every page: navbar, footer, mobile call bar and chatbot. */
-// Rebuild pages with fresh database content at most every 60 seconds (dashboard edits show within a minute).
-export const revalidate = 60;
-
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+/** Document shell shared by the public site and the staff admin: fonts and global styles. */
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${figtree.variable} ${fraunces.variable}`}>
       <body className="font-sans">
-        <ClinicSchema />
-        <Navbar phone={(await getContact()).phone} />
-        <main id="main">{children}</main>
-        <Footer />
-        <MobileCallBar />
-        <Chatbot />
+        {children}
       </body>
     </html>
   );

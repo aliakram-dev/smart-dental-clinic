@@ -91,7 +91,13 @@ export default async function Footer() {
         </div>
 
         <div className="flex flex-col gap-1 border-t border-ink/10 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{footer.copyright}</p>
+          <p>
+            {footer.copyright}
+            <span aria-hidden> · </span>
+            <Link href={routes.privacy} className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-ink">
+              {footer.privacyLabel}
+            </Link>
+          </p>
           <p className="font-semibold text-ink">{footer.demoNote}</p>
         </div>
       </div>

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, MessageCircle, RotateCcw } from "lucide-react";
+import Link from "next/link";
 import { createBooking } from "@/app/actions/booking";
 import { bookingForm } from "@/data/clinic";
 import { buttonPrimary, buttonSecondary, fieldBase } from "./ui";
@@ -44,6 +45,11 @@ function validate(v: Values, minDate: string): Errors {
   return errors;
 }
 
+// Browser-only values (today's date, the page's ?query) read without a hydration mismatch:
+// the server and first render see "", then React re-renders with the real value.
+const noSubscribe = () => () => {};
+const useClientValue = (read: () => string) => useSyncExternalStore(noSubscribe, read, () => "");
+
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
@@ -53,17 +59,19 @@ export default function BookingForm({ services, doctors, whatsappHref }: Props) 
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
   const [sendError, setSendError] = useState("");
-  const [minDate, setMinDate] = useState("");
   const successRef = useRef<HTMLHeadingElement>(null);
+  const minDate = useClientValue(todayISO);
 
-  // Client-only setup: today's date, and pre-select from ?service= / ?doctor= links.
-  useEffect(() => {
-    setMinDate(todayISO());
-    const params = new URLSearchParams(window.location.search);
+  // Pre-select from ?service= / ?doctor= links, once per query string.
+  const search = useClientValue(() => window.location.search);
+  const [appliedSearch, setAppliedSearch] = useState("");
+  if (search !== appliedSearch) {
+    setAppliedSearch(search);
+    const params = new URLSearchParams(search);
     const service = services.find((s) => s.slug === params.get("service"));
     const doctor = doctors.find((d) => d.slug === params.get("doctor"));
     setValues((v) => ({ ...v, service: service?.slug ?? v.service, doctor: doctor?.slug ?? v.doctor }));
-  }, [services, doctors]);
+  }
 
   useEffect(() => {
     if (status === "done") successRef.current?.focus();
@@ -308,7 +316,12 @@ export default function BookingForm({ services, doctors, whatsappHref }: Props) 
         <input id="book-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
-      <p className="mt-6 text-sm text-muted">{bookingForm.demoNote}</p>
+      <p className="mt-6 text-sm text-muted">
+        {bookingForm.demoNote}{" "}
+        <Link href="/privacy" className="font-semibold text-primary underline underline-offset-4 hover:text-ink">
+          {bookingForm.privacyLink}
+        </Link>
+      </p>
 
       {sendError && (
         <div role="alert" className="mt-4 flex items-start gap-3 rounded-2xl bg-red-50 p-4 text-base text-red-800">

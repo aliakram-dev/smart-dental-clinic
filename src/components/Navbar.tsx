@@ -13,8 +13,12 @@ export default function Navbar({ phone }: { phone: { display: string; href: stri
   const pathname = usePathname();
   const isActive = (href: string) => (href === routes.home ? pathname === href : pathname.startsWith(href));
 
-  // Close the mobile menu whenever the page changes.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the mobile menu whenever the page changes (adjusting state during render, not in an effect).
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (pathname !== menuPath) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   // Close the mobile menu with Escape, and when the screen grows to desktop size.
   useEffect(() => {
